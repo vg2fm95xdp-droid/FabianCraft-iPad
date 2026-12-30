@@ -1031,7 +1031,7 @@
     if (inventoryEl) inventoryEl.hidden = true;
     updateEquippedHUD();
     saveGame();
-    if (relock && !shot) {
+    if (relock && !shot && !(touchControls && touchControls.state.enabled) && renderer.domElement.requestPointerLock) {
       const lock = renderer.domElement.requestPointerLock();
       if (lock && lock.catch) lock.catch(function () {});
     }
@@ -1060,7 +1060,7 @@
     disarmDexReset();
     pokedexOpen = false;
     pokedexEl.hidden = true;
-    if (relock && !shot) {
+    if (relock && !shot && !(touchControls && touchControls.state.enabled) && renderer.domElement.requestPointerLock) {
       const lock = renderer.domElement.requestPointerLock();
       if (lock && lock.catch) lock.catch(function () {});
     }
@@ -1317,7 +1317,15 @@
     });
   });
   renderer.domElement.addEventListener("click", function () {
-    if (started && !paused && !pokedexOpen && !inventoryOpen && document.pointerLockElement !== renderer.domElement) {
+    if (
+      started &&
+      !paused &&
+      !pokedexOpen &&
+      !inventoryOpen &&
+      !(touchControls && touchControls.state.enabled) &&
+      renderer.domElement.requestPointerLock &&
+      document.pointerLockElement !== renderer.domElement
+    ) {
       const lock = renderer.domElement.requestPointerLock();
       if (lock && lock.catch) lock.catch(function () {});
     }
@@ -1511,7 +1519,13 @@
       }
       if (started && now > hintUntil) hint.classList.add("gone");
       if (catchToast && !catchToast.hidden && now > toastUntil) catchToast.hidden = true;
-      lookHint.hidden = shot || paused || pokedexOpen || inventoryOpen || document.pointerLockElement === renderer.domElement;
+      lookHint.hidden =
+      shot ||
+      paused ||
+      pokedexOpen ||
+      inventoryOpen ||
+      !!(touchControls && touchControls.state.enabled) ||
+      document.pointerLockElement === renderer.domElement;
     }
 
     if (Math.floor(now / 400) !== Math.floor((now - dt * 1000) / 400)) enqueueAround();

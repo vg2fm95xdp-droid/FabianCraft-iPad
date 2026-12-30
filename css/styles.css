@@ -725,7 +725,7 @@ body.is-touch #equipped-indicator {
   bottom: max(14px, env(safe-area-inset-bottom));
 }
 body.is-touch #pokedex-badge {
-  top: max(14px, env(safe-area-inset-top));
+  top: max(24px, calc(env(safe-area-inset-top) + 10px));
   right: max(14px, env(safe-area-inset-right));
 }
 #touch-controls[hidden] {
@@ -748,7 +748,7 @@ body.is-touch #pokedex-badge {
 }
 #btn-touch-pause {
   position: absolute;
-  top: max(14px, env(safe-area-inset-top));
+  top: max(24px, calc(env(safe-area-inset-top) + 10px));
   left: max(14px, env(safe-area-inset-left));
   pointer-events: auto;
   background: rgba(255, 248, 234, 0.92);
