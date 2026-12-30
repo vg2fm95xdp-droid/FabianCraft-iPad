@@ -1,0 +1,30 @@
+{
+  "name": "FabianCraft",
+  "short_name": "FabianCraft",
+  "description": "Un mundo abierto de cubos con 500 Pokémon, Parque de Conservación, Compañeros y clima dinámico optimizado para iPad.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#a7e3ff",
+  "theme_color": "#2f8a3e",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

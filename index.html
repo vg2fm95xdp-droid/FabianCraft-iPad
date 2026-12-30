@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FabianCraft" />
+  <meta name="theme-color" content="#2f8a3e" />
+  <title>FabianCraft</title>
+  <link rel="icon" href="icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="css/styles.css?v=16" />
+</head>
+<body>
+  <div id="view"></div>
+  <div id="title-screen">
+    <div class="card">
+      <div class="logo" aria-hidden="true">
+        <div class="cube grass"></div>
+        <div class="cube sand"></div>
+        <div class="cube wood"></div>
+      </div>
+      <h1>FabianCraft</h1>
+      <p class="subtitle">Un mundo de cubos para explorar y construir</p>
+      <ul class="keys">
+        <li><span class="k">W</span><span class="k">A</span><span class="k">S</span><span class="k">D</span><span class="act">caminar</span></li>
+        <li><span class="k wide">Ratón</span><span class="act">mirar</span></li>
+        <li>
+          <span class="k wide">Clic izquierdo</span><span class="act">romper</span>
+          <span class="k wide">Clic derecho</span><span class="act">poner</span>
+        </li>
+        <li>
+          <span class="k wide">Espacio</span><span class="act">saltar</span>
+          <span class="k wide">Doble espacio</span><span class="act">volar</span>
+        </li>
+      </ul>
+      <button id="play" class="play" type="button" disabled>Preparando el mundo…</button>
+      <p class="tiny">Ctrl corre · Shift baja al volar · I Inventario · P Pokédex · Esc pausa</p>
+    </div>
+  </div>
+  <div id="hud" hidden>
+    <div id="crosshair"></div>
+    <button id="pokedex-badge" type="button" title="Abrir Pokédex (P)">Pokédex 0/500 · P</button>
+    <div id="catch-toast" hidden></div>
+    <div id="hint">I: Inventario (Pokébolas y bloques) · P: Pokédex · Esc: Pausa</div>
+    <div id="look-hint" hidden>Haz clic en el mundo para mirar</div>
+    <div id="poke-target" hidden></div>
+    <div id="block-name" hidden></div>
+    <button id="equipped-indicator" type="button" title="Abrir Inventario (I)">
+      <canvas id="equipped-canvas" width="48" height="48"></canvas>
+      <span class="eq-text">
+        <span id="equipped-name">Pokébola Roja</span>
+        <span class="eq-hint">Inventario · I</span>
+      </span>
+    </button>
+    <div id="touch-controls" hidden>
+      <button id="btn-touch-pause" class="touch-pill" type="button" aria-label="Pausa">⏸ Pausa</button>
+      <div id="touch-look" aria-hidden="true"></div>
+      <div id="touch-joy" aria-label="Joystick de movimiento">
+        <div id="touch-joy-knob"></div>
+      </div>
+      <div class="touch-actions">
+        <button id="btn-touch-down" class="touch-btn secondary" type="button" hidden>⬇️ Bajar</button>
+        <button id="btn-touch-jump" class="touch-btn secondary" type="button">⬆️ Saltar</button>
+        <div class="touch-action-row">
+          <button id="btn-touch-break" class="touch-btn danger" type="button">⛏️ Romper</button>
+          <button id="btn-touch-use" class="touch-btn primary" type="button">🔴 Lanzar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="inventory" hidden>
+    <div class="card inventory-card">
+      <h1>Inventario</h1>
+      <p id="inv-hover-name" class="subtitle">Equipado: Pokébola Roja</p>
+      <div class="inv-sections">
+        <section class="inv-section">
+          <h2 class="inv-heading">🧱 Building Materials</h2>
+          <div id="inv-materials" class="inv-grid"></div>
+        </section>
+        <section class="inv-section">
+          <h2 class="inv-heading">🏠 Furniture &amp; Decorations</h2>
+          <div id="inv-furniture" class="inv-grid"></div>
+        </section>
+        <section class="inv-section">
+          <h2 class="inv-heading">🚪 Doors &amp; Windows</h2>
+          <div id="inv-doors" class="inv-grid inv-grid-balls"></div>
+        </section>
+        <section class="inv-section">
+          <h2 class="inv-heading">🔥 Lighting &amp; Fire</h2>
+          <div id="inv-lighting" class="inv-grid inv-grid-balls"></div>
+        </section>
+        <section class="inv-section">
+          <h2 class="inv-heading">🔴 Poké Balls</h2>
+          <div id="inv-pokeballs" class="inv-grid inv-grid-balls"></div>
+        </section>
+      </div>
+      <button id="inventory-close" class="menu-btn" type="button">Equipar y seguir</button>
+    </div>
+  </div>
+  <div id="pokedex" hidden>
+    <div class="card pokedex-card">
+      <h1>Pokédex</h1>
+      <p id="pokedex-summary" class="subtitle">0 / 500 especies atrapadas</p>
+      <div id="companion-bar" class="companion-bar" hidden>
+        <span id="companion-label" class="companion-label"></span>
+        <button id="recall-companion" class="companion-btn recall" type="button">Recall Companion</button>
+      </div>
+      <div class="pokedex-controls">
+        <input id="pokedex-search" type="search" placeholder="Buscar por nombre, #número o tipo…" autocomplete="off" />
+        <div class="pokedex-filters" role="group" aria-label="Filtrar Pokédex">
+          <button type="button" class="on" data-filter="all">Todos</button>
+          <button type="button" data-filter="caught">Atrapados</button>
+          <button type="button" data-filter="missing">Faltantes</button>
+        </div>
+      </div>
+      <div id="pokedex-grid" class="pokedex-grid"></div>
+      <button id="pokedex-more" class="menu-btn secondary" type="button" hidden>Mostrar más</button>
+      <button id="pokedex-close" class="menu-btn" type="button">Seguir jugando</button>
+      <button id="pokedex-reset" class="menu-btn danger" type="button">Reiniciar Pokédex</button>
+    </div>
+  </div>
+  <div id="pause" hidden>
+    <div class="card">
+      <h1>Pausa</h1>
+      <p class="subtitle">Tu mundo queda guardado en este equipo.</p>
+      <p class="remember">WASD caminar · Ratón mirar · Espacio saltar · Doble espacio volar</p>
+      <button id="resume" class="menu-btn" type="button">Seguir jugando</button>
+      <button id="open-inventory" class="menu-btn" type="button">Abrir Inventario (I)</button>
+      <button id="open-pokedex" class="menu-btn" type="button">Ver Pokédex (P)</button>
+      <button id="visit-park" class="menu-btn" type="button">🌿 Visitar Parque de Conservación</button>
+      <p class="sens-label" id="sens-label">Velocidad del ratón</p>
+      <div class="sens" role="group" aria-labelledby="sens-label">
+        <button type="button" data-sens="0.0013">Suave</button>
+        <button type="button" data-sens="0.0022">Media</button>
+        <button type="button" data-sens="0.0034">Rápida</button>
+      </div>
+      <p class="sens-label" id="music-label">Música de fondo</p>
+      <div class="sens music-ctrl" role="group" aria-labelledby="music-label">
+        <button type="button" data-music="0">Silencio</button>
+        <button type="button" data-music="0.22">Suave</button>
+        <button type="button" data-music="0.42">Media</button>
+        <button type="button" data-music="0.72">Alta</button>
+      </div>
+      <button id="full" class="menu-btn" type="button" aria-pressed="false">Fullscreen</button>
+      <button id="reset" class="menu-btn danger" type="button">Borrar construcciones</button>
+      <p id="menu-status" class="tiny" hidden></p>
+    </div>
+  </div>
+  <pre id="error-banner" hidden></pre>
+  <script src="vendor/three.min.js"></script>
+  <script src="js/noise.js"></script>
+  <script src="js/blocks.js?v=20"></script>
+  <script src="js/world.js?v=34"></script>
+  <script src="js/park.js?v=35"></script>
+  <script src="js/mesh.js?v=17"></script>
+  <script src="js/player.js?v=20"></script>
+  <script src="js/pokedex_data.js?v=22"></script>
+  <script src="js/pokemon.js?v=36"></script>
+  <script src="js/rocket.js?v=27"></script>
+  <script src="js/weather.js?v=32"></script>
+  <script src="js/music.js?v=37"></script>
+  <script src="js/touch.js?v=38"></script>
+  <script src="js/main.js?v=38"></script>
+</body>
+</html>
