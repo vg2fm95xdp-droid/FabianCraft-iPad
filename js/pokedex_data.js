@@ -139,16 +139,16 @@
   };
 
   // Explicit archetype overrides for well-known shapes (fish, birds, butterflies, crabs, serpents, quadrupeds, floaters, dragons, etc.)
-  const FISH_DEX = new Set([117,118,119,129,130,170,171,211,223,226,318,319,320,321,339,340,349,350,367,368,369,370,382,456,457,458]);
+  const FISH_DEX = new Set([117,118,119,129,130,170,171,211,223,226,230,318,319,320,321,339,340,349,350,367,368,369,370,382,456,457,458]);
   const CRAB_DEX = new Set([46,47,98,99,213,341,342,347,348,451,452]);
   const BUTTERFLY_DEX = new Set([12,15,49,165,166,193,267,269,284,291,313,314,414,415,416,469]);
-  const BIRD_DEX = new Set([16,17,18,21,22,41,42,83,84,85,142,144,145,146,163,164,169,177,178,198,225,227,249,250,255,276,277,278,279,333,334,393,394,395,396,397,398,430,441,468]);
-  const SERPENT_DEX = new Set([10,13,23,24,95,147,148,162,206,208,265,336,350,384,495,496,497]);
-  const FLOAT_DEX = new Set([81,82,92,93,94,109,110,151,187,188,189,200,201,251,292,337,338,343,344,351,353,354,355,356,358,374,375,380,381,385,425,426,429,433,436,437,442,462,474,477,478,479,480,481,482,488,489,490,491]);
-  const ROUND_DEX = new Set([35,36,39,40,43,44,45,60,100,101,113,114,132,173,174,175,183,184,213,242,266,268,273,285,298,316,317,325,361,362,363,364,365,366,406,420,440,465]);
-  const QUAD_DEX = new Set([1,2,3,19,20,29,30,32,33,37,38,53,58,59,77,78,79,111,128,133,134,135,136,152,153,154,179,196,197,203,209,220,221,228,229,231,232,234,241,243,244,245,261,262,263,264,270,283,287,290,300,301,304,305,309,310,322,323,328,357,359,387,388,389,399,400,403,404,405,410,411,417,418,419,422,423,431,432,434,435,449,450,470,471,473,485,492,493,498]);
+  const BIRD_DEX = new Set([16,17,18,21,22,41,42,83,84,85,142,144,145,146,163,164,169,176,177,178,198,225,227,249,250,255,276,277,278,279,333,334,393,394,395,396,397,398,430,441,468]);
+  const SERPENT_DEX = new Set([10,13,23,24,95,147,148,162,206,208,218,265,336,350,384,495,496,497]);
+  const FLOAT_DEX = new Set([81,82,92,93,94,109,110,151,187,188,189,200,201,207,233,251,292,337,338,343,344,351,353,354,355,356,358,374,375,380,381,385,425,426,429,433,436,437,442,462,474,477,478,479,480,481,482,488,489,490,491]);
+  const ROUND_DEX = new Set([35,36,39,40,43,44,45,60,100,101,102,113,114,132,173,174,175,183,184,191,204,205,213,222,242,266,268,273,285,298,316,317,325,361,362,363,364,365,366,406,420,440,465]);
+  const QUAD_DEX = new Set([1,2,3,19,20,29,30,32,33,37,38,53,58,59,77,78,79,111,128,133,134,135,136,152,153,154,161,167,168,179,196,197,203,209,220,221,228,229,231,232,234,241,243,244,245,261,262,263,264,270,283,287,290,300,301,304,305,309,310,322,323,328,357,359,387,388,389,399,400,403,404,405,410,411,417,418,419,422,423,431,432,434,435,449,450,470,471,473,485,492,493,498]);
   const DRAGON_DEX = new Set([6,130,149,160,248,329,330,371,372,373,383,384,443,444,445,472,483,484,487]);
-  const SHELL_DEX = new Set([7,8,9,90,91,131,138,139,140,141,213,324,366,372,387,388,389]);
+  const SHELL_DEX = new Set([7,8,9,90,91,131,138,139,140,141,213,219,247,324,366,372,387,388,389]);
 
   // Hand-crafted signature model IDs in pokemon.js (first 29 preserved + newly crafted Staryu/Starmie & unique silhouettes)
   const CUSTOM_MODELS = {
@@ -256,18 +256,24 @@
     99: [0xe86438, 0xf4e4c4, 0xd84824], // Kingler
     100: [0xe83c34, 0xf6f6f2, 0x222228], // Voltorb
     101: [0xf6f6f2, 0xe83c34, 0x222228], // Electrode
+    102: [0xf4b4c4, 0xf8e8d8, 0xf4cc3c], // Exeggcute
     103: [0xc49c68, 0x4ca83c, 0xf4e4b4], // Exeggutor
     104: [0xb88c5c, 0xf4f0e4, 0x8c643c], // Cubone
+    105: [0xb08050, 0xf4f0e4, 0x845c34], // Marowak
     106: [0xb89474, 0xf4ecd8, 0x1e1c22], // Hitmonlee
     107: [0xc8a484, 0x8e6ca8, 0xe43034], // Hitmonchan
     108: [0xf498b4, 0xf8e8b8, 0xe8547c], // Lickitung
     109: [0x8e68a8, 0x6e4c88, 0xf4e488], // Koffing
     110: [0x8662a4, 0x684684, 0xf4e488], // Weezing
+    111: [0x949ca8, 0x68707c, 0xd8dce4], // Rhyhorn
     112: [0x9aa4b0, 0xe8e0cc, 0xf8f8f4], // Rhydon
     113: [0xf8b4c8, 0xf8e8d4, 0xe88ca8], // Chansey
     114: [0x3c6cb8, 0x16161c, 0xdc4444], // Tangela
     115: [0xb48c64, 0xf4e8c4, 0x8c78b8], // Kangaskhan
     116: [0x64bce8, 0xf4e8b8, 0x3c88c4], // Horsea
+    117: [0x509cd4, 0xf4e8b8, 0x2c6ca4], // Seadra
+    118: [0xf4f6f8, 0xe86434, 0xf4c844], // Goldeen
+    119: [0xf4f6f8, 0xe85428, 0x222228], // Seaking
     120: [0xc89658, 0xf4cc3c, 0xe82840], // Staryu
     121: [0x8454b8, 0xf4cc3c, 0xe82448], // Starmie
     122: [0xf8f6f8, 0xf4a8c4, 0x3b68bc], // Mr. Mime
@@ -279,13 +285,19 @@
     126: [0xe84834, 0xf8c834, 0xff6820], // Magmar
     127: [0xb89474, 0xf4f2ec, 0x8e6c50], // Pinsir
     128: [0xb8844c, 0x6c4828, 0xd8dce4], // Tauros
+    129: [0xe85c34, 0xf4cc44, 0xf4f4f0], // Magikarp
     130: [0x3c8ce0, 0xf4dc78, 0xe84c3c], // Gyarados
     131: [0x5ab4e0, 0xf4e6b8, 0x9ca4b0], // Lapras
     132: [0xc88ce0, 0xb474cc, 0x222228], // Ditto
+    133: [0xc48e54, 0xf4e4c0, 0x7c542c], // Eevee
     134: [0x58bce8, 0xe8f6ff, 0x2c6ca4], // Vaporeon
     135: [0xf7d834, 0xffffff, 0x483c24], // Jolteon
     136: [0xf06c30, 0xf8e294, 0xc84820], // Flareon
     137: [0xf07488, 0x58c4d8, 0xd8586c], // Porygon
+    138: [0x58a8e4, 0xdcc8a4, 0xf4f4f0], // Omanyte
+    139: [0x4894d4, 0xd4be94, 0xf4e4c0], // Omastar
+    140: [0xa87444, 0x2c2420, 0xe83838], // Kabuto
+    141: [0x9c6c44, 0xf4f0e4, 0x6c482c], // Kabutops
     142: [0xa89cb4, 0x7c6894, 0xd8d0e0], // Aerodactyl
     143: [0x3c6c7c, 0xf4e8c4, 0x284c58], // Snorlax
     144: [0x6cc4f4, 0xc8ecff, 0x3c78b8], // Articuno
@@ -297,25 +309,101 @@
     150: [0xdcd4e8, 0x8c54b8, 0x6c3c98], // Mewtwo
     151: [0xf8b8d0, 0xffe4ee, 0x58b4e8], // Mew
     152: [0x98dc64, 0x58b444, 0xe84848], // Chikorita
+    153: [0xe8dc78, 0x58b448, 0x98a448], // Bayleef
     154: [0x88cc54, 0xf47898, 0xf4d848], // Meganium
     155: [0x385878, 0xf8e6a8, 0xff5420], // Cyndaquil
+    156: [0x385474, 0xf8e4a0, 0xff5420], // Quilava
     157: [0x344868, 0xf8e4a0, 0xff5420], // Typhlosion
     158: [0x50a8dc, 0xf6e088, 0xe84444], // Totodile
+    159: [0x4c9cd4, 0xf4dc84, 0xe84444], // Croconaw
     160: [0x4490cc, 0xf4dc84, 0xe84444], // Feraligatr
+    161: [0xc49c74, 0xf4e8d0, 0x6c4c34], // Sentret
+    162: [0xd8c4a0, 0x8c643c, 0xf4e4c4], // Furret
+    163: [0x9c6c44, 0xf4e4c4, 0x2c2828], // Hoothoot
+    164: [0x8c6440, 0xf4e4c0, 0x242024], // Noctowl
+    165: [0xe85838, 0xf4e4b4, 0x24242c], // Ledyba
+    166: [0xd84434, 0xf4e4b4, 0x24242c], // Ledian
+    167: [0x58c448, 0xf4d438, 0x24242c], // Spinarak
+    168: [0xe84838, 0x6c4ca4, 0xf4d844], // Ariados
+    169: [0x7854a8, 0x4c3474, 0xf4d438], // Crobat
+    170: [0x4c78c8, 0xf4e044, 0x284078], // Chinchou
+    171: [0x3c68b8, 0xf8e858, 0x243c70], // Lanturn
     172: [0xf8dc48, 0x282830, 0xf08898], // Pichu
+    173: [0xf4b4c8, 0xa87868, 0xffe4ee], // Cleffa
+    174: [0xf8b8d0, 0xffe4ee, 0xe83848], // Igglybuff
     175: [0xf8f4e4, 0x5098dc, 0xe84444], // Togepi
+    176: [0xf6f6f2, 0xe84444, 0x4c94dc], // Togetic
+    177: [0x68c448, 0xe84444, 0xf4d438], // Natu
+    178: [0x58b848, 0xf4d438, 0xe84444], // Xatu
+    179: [0xf6f4d0, 0x4c78c4, 0xf4cc38], // Mareep
+    180: [0xf4a4b8, 0xf6f6f0, 0x4c88d4], // Flaaffy
     181: [0xf8d43c, 0xf6f6f0, 0xe84444], // Ampharos
+    182: [0x58b848, 0xe84444, 0xf4d438], // Bellossom
     183: [0x50a4e8, 0xf6f8fc, 0xf08898], // Marill
+    184: [0x4898dc, 0xf6f8fc, 0xf08898], // Azumarill
+    185: [0xa47c48, 0x58a844, 0xf4d448], // Sudowoodo
+    186: [0x58c058, 0xf4e878, 0xf088a4], // Politoed
+    187: [0xe86478, 0x58b848, 0xf4d448], // Hoppip
+    188: [0x68c448, 0xf4d838, 0xe86478], // Skiploom
+    189: [0x5888d4, 0xf4f6f8, 0xe84444], // Jumpluff
+    190: [0x9c68c4, 0xf4e4a8, 0x6c4490], // Aipom
+    191: [0xf4cc38, 0x58a844, 0x7c542c], // Sunkern
+    192: [0xf4d438, 0x58a844, 0x7c542c], // Sunflora
+    193: [0xd84438, 0x58a848, 0xd8f0f8], // Yanma
     194: [0x68b4e8, 0x345888, 0xb868a8], // Wooper
+    195: [0x5ca8dc, 0x4c4884, 0x3c74a8], // Quagsire
     196: [0xd4a4e8, 0xebd0f8, 0xe83c58], // Espeon
     197: [0x343844, 0x4c5060, 0xf8d838], // Umbreon
+    198: [0x282c3c, 0xf4cc38, 0xd83844], // Murkrow
+    199: [0xf498b4, 0xe84444, 0xf4f4f0], // Slowking
+    200: [0x3c587c, 0xe84868, 0xd83848], // Misdreavus
+    201: [0x24242c, 0xf4f4f0, 0x5c606c], // Unown
     202: [0x4ca8e8, 0x3688c8, 0x1e2028], // Wobbuffet
+    203: [0xf4d448, 0x4c3430, 0xf08898], // Girafarig
+    204: [0x5c8498, 0x3c5464, 0xe84848], // Pineco
+    205: [0xa4a4b4, 0xd84848, 0x5c5864], // Forretress
+    206: [0xf4e488, 0x58a8e4, 0xf4f4f0], // Dunsparce
+    207: [0xb478b4, 0x4c58a4, 0xf4d438], // Gligar
     208: [0x9ca4b0, 0x7c8490, 0xd8dce4], // Steelix
     209: [0xf8a4b8, 0x6cb8e8, 0x2a3044], // Snubbull
     210: [0xc8a4d8, 0xa882bc, 0x22222c], // Granbull
+    211: [0x488894, 0xf4e8c4, 0xd84848], // Qwilfish
     212: [0xd83838, 0xa82828, 0xf4d848], // Scizor
+    213: [0xd83834, 0xf4d848, 0xf4f4f0], // Shuckle
     214: [0x4468a8, 0x344c84, 0xf4cc44], // Heracross
+    215: [0x3c5068, 0xe84858, 0xf4d444], // Sneasel
+    216: [0xd49454, 0xf4e4b8, 0x7c542c], // Teddiursa
+    217: [0x9c6c44, 0xf4cc38, 0x5c3c24], // Ursaring
+    218: [0xe85428, 0xffa834, 0xf4d848], // Slugma
+    219: [0xe85428, 0x7c7474, 0xffa834], // Magcargo
+    220: [0xa47448, 0x6c482c, 0xf0a8b8], // Swinub
+    221: [0x9c6c44, 0xf4f0e4, 0x5c3c24], // Piloswine
+    222: [0xf4a4b8, 0xf6f8f4, 0x4888d4], // Corsola
+    223: [0x7c9cb8, 0xd8dce4, 0x3c5878], // Remoraid
+    224: [0xd84838, 0xf4cc38, 0xf4e4b4], // Octillery
+    225: [0xd83838, 0xf6f6f2, 0xf4c838], // Delibird
+    226: [0x4c78b4, 0xc8dce8, 0x2c4874], // Mantine
+    227: [0xb4bcc4, 0xd83838, 0x6c7480], // Skarmory
+    228: [0x38343c, 0xe86434, 0xd8d4cc], // Houndour
     229: [0x34343c, 0xe86434, 0xe8e4d8], // Houndoom
+    230: [0x4888c4, 0xf4e4b4, 0x2c588c], // Kingdra
+    231: [0x68b4e4, 0x484c58, 0xe84848], // Phanpy
+    232: [0x7c8490, 0x2c2c34, 0xf4f4f0], // Donphan
+    233: [0xf06884, 0x58c4d8, 0xf4d848], // Porygon2
+    234: [0xc4945c, 0xf4e4c4, 0x5c3c24], // Stantler
+    235: [0xf4e8c4, 0x8c7c68, 0x58a848], // Smeargle
+    236: [0xd4a4c4, 0x8c584c, 0x5888c4], // Tyrogue
+    237: [0x5888c4, 0xd8c49c, 0x8c6848], // Hitmontop
+    238: [0xf4a8c8, 0xf4d848, 0xd83858], // Smoochum
+    239: [0xf4cc34, 0x282830, 0xfff0a0], // Elekid
+    240: [0xe84834, 0xf8c834, 0xff6820], // Magby
+    241: [0xf4a4b8, 0xf4e4b4, 0x2c2c34], // Miltank
+    242: [0xf8b4c8, 0xf6f6f2, 0xf4e4d4], // Blissey
+    243: [0xf8d438, 0x7858b4, 0x58b8e8], // Raikou
+    244: [0xb47448, 0xf4f4f0, 0xd84434], // Entei
+    245: [0x58b8e8, 0x8c58c4, 0xf4f6f8], // Suicune
+    246: [0x88b868, 0xd84848, 0x2c3428], // Larvitar
+    247: [0x6888c4, 0x485c8c, 0x24242c], // Pupitar
     248: [0x78a864, 0x4c7844, 0x5898c8], // Tyranitar
     249: [0xf2f6fc, 0x4c78c8, 0x385898], // Lugia
     250: [0xe84c38, 0xf8d448, 0x4cb858], // Ho-Oh

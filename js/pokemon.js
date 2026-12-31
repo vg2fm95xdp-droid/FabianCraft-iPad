@@ -7667,6 +7667,1253 @@
         legR: { pivot: [0.22, 0.3, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.15, 0, 0.24, 0.3, 0.26, BLK); }) },
       };
     },
+
+    // --- High-Fidelity Official Models (#102-#185) ---
+
+    // Exeggcute (#102): cluster of 6 pale-pink eggs with cute faces & a cracked yolk-showing egg in front!
+    p102: function () {
+      const PNK = 0xf4b4c4;
+      const CRM = 0xf8e8d8;
+      const YEL = 0xf4cc3c;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.22, 0],
+          geo: buildGeo(function (b) {
+            // Center back egg
+            addBox(b, 0, 0.06, -0.06, 0.22, 0.26, 0.22, PNK);
+            addEyes(b, 0.08, 0.055, 0.055, 0.045, BLK);
+            // Left egg
+            addBox(b, -0.22, 0.0, 0.04, 0.2, 0.24, 0.2, PNK);
+            addBox(b, -0.26, 0.02, 0.145, 0.04, 0.04, 0.02, BLK);
+            addBox(b, -0.18, 0.02, 0.145, 0.04, 0.04, 0.02, BLK);
+            // Right egg
+            addBox(b, 0.22, 0.0, 0.04, 0.2, 0.24, 0.2, PNK);
+            addBox(b, 0.18, 0.02, 0.145, 0.04, 0.04, 0.02, BLK);
+            addBox(b, 0.26, 0.02, 0.145, 0.04, 0.04, 0.02, BLK);
+            // Front-left cracked egg showing bright yellow yolk!
+            addBox(b, -0.09, -0.02, 0.2, 0.2, 0.2, 0.2, CRM);
+            addBox(b, -0.09, 0.09, 0.2, 0.16, 0.04, 0.16, YEL);
+            // Back-left & back-right eggs
+            addBox(b, -0.18, 0.02, -0.2, 0.19, 0.23, 0.19, PNK);
+            addBox(b, 0.18, 0.02, -0.2, 0.19, 0.23, 0.19, PNK);
+            // Front-right cute egg
+            addBox(b, 0.12, -0.01, 0.22, 0.18, 0.21, 0.18, PNK);
+          }),
+        },
+      };
+    },
+
+    // Marowak (#105): brown bipedal lizard wearing white skull helmet, spiked ridge, cream belly & bone club!
+    p105: function () {
+      const BRN = 0xb08050;
+      const BNE = 0xf4f0e4;
+      const BRN2 = 0x845c34;
+      const BLK = 0x1e1c22;
+      return {
+        body: { pivot: [0, 0.36, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.32, 0.32, 0.26, BRN); addBox(b, 0, -0.02, 0.135, 0.24, 0.24, 0.02, BNE); }) },
+        head: {
+          pivot: [0, 0.56, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0.04, 0.34, 0.28, 0.36, BNE);
+            addBox(b, 0, 0.06, 0.24, 0.24, 0.14, 0.14, BNE);
+            addBox(b, -0.15, 0.28, -0.08, 0.08, 0.14, 0.09, BNE);
+            addBox(b, 0.15, 0.28, -0.08, 0.08, 0.14, 0.09, BNE);
+            // Eye holes in skull
+            addBox(b, -0.1, 0.15, 0.225, 0.08, 0.07, 0.02, BLK);
+            addBox(b, 0.1, 0.15, 0.225, 0.08, 0.07, 0.02, BLK);
+          }),
+        },
+        wingL: { pivot: [-0.2, 0.44, 0], geo: buildGeo(function (b) { addBox(b, -0.06, -0.08, 0.06, 0.09, 0.22, 0.09, BRN); }) },
+        wingR: {
+          pivot: [0.2, 0.44, 0.04],
+          geo: buildGeo(function (b) {
+            addBox(b, 0.06, -0.06, 0.06, 0.09, 0.22, 0.09, BRN);
+            // Iconic white bone club!
+            addBox(b, 0.1, 0.04, 0.2, 0.07, 0.07, 0.42, BNE);
+            addBox(b, 0.1, 0.04, 0.42, 0.14, 0.1, 0.08, BNE);
+          }),
+        },
+        tail: { pivot: [0, 0.28, -0.16], geo: buildGeo(function (b) { addBox(b, 0, -0.02, -0.18, 0.14, 0.14, 0.34, BRN2); }) },
+        legL: { pivot: [-0.1, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.02, 0.12, 0.18, 0.14, BRN2); }) },
+        legR: { pivot: [0.1, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.02, 0.12, 0.18, 0.14, BRN2); }) },
+      };
+    },
+
+    // Rhyhorn (#111): chunky gray rock-plated quadruped rhino with big nose horn & stumpy armored legs!
+    p111: function () {
+      const GRY = 0x949ca8;
+      const DRK = 0x68707c;
+      const HORN = 0xd8dce4;
+      const BLK = 0x1e1c24;
+      return {
+        body: {
+          pivot: [0, 0.38, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.04, 0, 0.56, 0.44, 0.72, GRY);
+            addBox(b, 0, 0.16, -0.04, 0.46, 0.24, 0.3, DRK);
+            addBox(b, 0, 0.28, 0.16, 0.18, 0.1, 0.24, HORN);
+          }),
+        },
+        head: {
+          pivot: [0, 0.44, 0.38],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.06, 0.1, 0.42, 0.34, 0.36, GRY);
+            // Iconic large rhino nose horn!
+            addBox(b, 0, 0.18, 0.32, 0.14, 0.24, 0.14, HORN);
+            addBox(b, -0.18, 0.26, 0.0, 0.1, 0.12, 0.08, DRK);
+            addBox(b, 0.18, 0.26, 0.0, 0.1, 0.12, 0.08, DRK);
+            addEyes(b, 0.1, 0.285, 0.13, 0.07, BLK);
+          }),
+        },
+        legFL: { pivot: [-0.2, 0.18, 0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0, 0.18, 0.2, 0.18, DRK); }) },
+        legFR: { pivot: [0.2, 0.18, 0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0, 0.18, 0.2, 0.18, DRK); }) },
+        legBL: { pivot: [-0.2, 0.18, -0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0, 0.18, 0.2, 0.18, DRK); }) },
+        legBR: { pivot: [0.2, 0.18, -0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0, 0.18, 0.2, 0.18, DRK); }) },
+      };
+    },
+
+    // Seadra (#117): spiky blue seahorse with tubular snout, sharp dorsal fins, ribbed cream belly & curled tail!
+    p117: function () {
+      const BLU = 0x509cd4;
+      const BLU2 = 0x2c6ca4;
+      const CRM = 0xf4e8b8;
+      const RED = 0xd84444;
+      return {
+        body: {
+          pivot: [0, 0.42, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.02, 0, 0.26, 0.36, 0.24, BLU);
+            addBox(b, 0, 0.02, 0.125, 0.2, 0.3, 0.02, CRM);
+          }),
+        },
+        head: {
+          pivot: [0, 0.66, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.28, 0.26, 0.28, BLU);
+            // Tubular snout
+            addBox(b, 0, 0.08, 0.26, 0.11, 0.11, 0.28, BLU);
+            // Spiky crown quills
+            addBox(b, 0, 0.3, -0.06, 0.08, 0.18, 0.18, BLU2);
+            addBox(b, -0.18, 0.16, -0.06, 0.12, 0.1, 0.14, BLU2);
+            addBox(b, 0.18, 0.16, -0.06, 0.12, 0.1, 0.14, BLU2);
+            addEyes(b, 0.15, 0.145, 0.09, 0.065, RED);
+          }),
+        },
+        wingL: { pivot: [-0.16, 0.46, -0.06], geo: buildGeo(function (b) { addBox(b, -0.16, 0.02, -0.06, 0.26, 0.24, 0.05, BLU2); }) },
+        wingR: { pivot: [0.16, 0.46, -0.06], geo: buildGeo(function (b) { addBox(b, 0.16, 0.02, -0.06, 0.26, 0.24, 0.05, BLU2); }) },
+        tail: { pivot: [0, 0.22, -0.08], geo: buildGeo(function (b) { addBox(b, 0, -0.06, -0.14, 0.14, 0.14, 0.22, BLU); addBox(b, 0, 0.02, -0.26, 0.12, 0.18, 0.12, BLU2); }) },
+      };
+    },
+
+    // Goldeen (#118): graceful white-and-orange koi fish with forehead horn & flowing fan tail!
+    p118: function () {
+      const WHT = 0xf4f6f8;
+      const ORG = 0xe86434;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.34, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.3, 0.34, 0.48, WHT);
+            addBox(b, 0, 0.1, 0.04, 0.31, 0.16, 0.26, ORG);
+            addBox(b, 0, 0.26, -0.02, 0.05, 0.18, 0.28, ORG);
+            // Iconic pearl forehead horn
+            addBox(b, 0, 0.14, 0.28, 0.07, 0.09, 0.14, 0xf8f0dc);
+            addEyes(b, 0.06, 0.245, 0.1, 0.075, BLK);
+          }),
+        },
+        wingL: { pivot: [-0.17, 0.3, 0.06], geo: buildGeo(function (b) { addBox(b, -0.18, -0.02, -0.04, 0.3, 0.06, 0.22, WHT); }) },
+        wingR: { pivot: [0.17, 0.3, 0.06], geo: buildGeo(function (b) { addBox(b, 0.18, -0.02, -0.04, 0.3, 0.06, 0.22, WHT); }) },
+        tail: { pivot: [0, 0.34, -0.26], geo: buildGeo(function (b) { addBox(b, 0, 0.06, -0.24, 0.1, 0.38, 0.4, ORG); addBox(b, 0, 0.06, -0.34, 0.11, 0.22, 0.24, WHT); }) },
+      };
+    },
+
+    // Omanyte (#138): coiled beige ammonite spiral shell, sky-blue face, big cute eyes & wiggling tentacles!
+    p138: function () {
+      const SHL = 0xdcc8a4;
+      const SHL2 = 0xb8a27c;
+      const BLU = 0x58a8e4;
+      const BLK = 0x1e1c24;
+      return {
+        body: {
+          pivot: [0, 0.34, 0],
+          geo: buildGeo(function (b) {
+            // Iconic spiral snail/ammonite shell
+            addBox(b, 0, 0.1, -0.08, 0.42, 0.44, 0.44, SHL);
+            addBox(b, -0.22, 0.12, -0.1, 0.04, 0.24, 0.24, SHL2);
+            addBox(b, 0.22, 0.12, -0.1, 0.04, 0.24, 0.24, SHL2);
+            // Sky-blue face peeking out front
+            addBox(b, 0, -0.02, 0.16, 0.3, 0.22, 0.16, BLU);
+            addEyes(b, 0.02, 0.245, 0.09, 0.095, BLK);
+            // Wiggling tentacles underneath
+            addBox(b, -0.12, -0.2, 0.18, 0.07, 0.18, 0.08, BLU);
+            addBox(b, 0, -0.2, 0.2, 0.07, 0.18, 0.08, BLU);
+            addBox(b, 0.12, -0.2, 0.18, 0.07, 0.18, 0.08, BLU);
+          }),
+        },
+      };
+    },
+
+    // Kabuto (#140): rounded brown horseshoe-crab shell with dark underside & glowing red eyes!
+    p140: function () {
+      const BRN = 0xa87444;
+      const DRK = 0x2c2420;
+      const RED = 0xff3434;
+      return {
+        body: {
+          pivot: [0, 0.26, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.08, 0, 0.5, 0.22, 0.56, BRN);
+            addBox(b, 0, 0.22, -0.02, 0.32, 0.09, 0.36, BRN);
+            addBox(b, 0, -0.06, 0, 0.42, 0.1, 0.46, DRK);
+            addBox(b, -0.16, -0.16, 0.12, 0.06, 0.14, 0.06, DRK);
+            addBox(b, 0.16, -0.16, 0.12, 0.06, 0.14, 0.06, DRK);
+            addBox(b, -0.16, -0.16, -0.12, 0.06, 0.14, 0.06, DRK);
+            addBox(b, 0.16, -0.16, -0.12, 0.06, 0.14, 0.06, DRK);
+          }),
+        },
+        eyes: {
+          parent: "body",
+          pivot: [0, 0.1, 0.285],
+          glow: true,
+          geo: buildGeo(function (b) {
+            addBox(b, -0.11, 0, 0, 0.08, 0.08, 0.02, RED);
+            addBox(b, 0.11, 0, 0, 0.08, 0.08, 0.02, RED);
+          }),
+        },
+      };
+    },
+
+    // Dratini (#147): sky-blue baby dragon serpent with cream belly, white wing-ears & round white snout!
+    p147: function () {
+      const BLU = 0x6c9ce8;
+      const WHT = 0xf4f8ff;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.26, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, -0.04, 0.08, 0.22, 0.34, 0.22, BLU);
+            addBox(b, 0, -0.04, 0.195, 0.16, 0.28, 0.02, WHT);
+            addBox(b, 0, -0.12, -0.18, 0.2, 0.18, 0.42, BLU);
+          }),
+        },
+        head: {
+          pivot: [0, 0.46, 0.08],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0.02, 0.28, 0.26, 0.28, BLU);
+            addBox(b, 0, 0.06, 0.2, 0.16, 0.12, 0.12, WHT);
+            addBox(b, -0.19, 0.16, 0, 0.14, 0.14, 0.05, WHT);
+            addBox(b, 0.19, 0.16, 0, 0.14, 0.14, 0.05, WHT);
+            addBox(b, 0, 0.22, 0.165, 0.06, 0.06, 0.02, WHT);
+            addEyes(b, 0.14, 0.165, 0.09, 0.07, BLK);
+          }),
+        },
+        tail: { pivot: [0, 0.14, -0.38], geo: buildGeo(function (b) { addBox(b, 0, 0, -0.16, 0.14, 0.14, 0.32, BLU); }) },
+      };
+    },
+
+    // Meganium (#154): lime-green sauropod with giant pink-and-yellow flower collar around neck & stamen antennae!
+    p154: function () {
+      const GRN = 0x88cc54;
+      const PNK = 0xf47898;
+      const YEL = 0xf4d848;
+      const BLK = 0x222228;
+      return {
+        body: { pivot: [0, 0.44, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.48, 0.38, 0.72, GRN); }) },
+        head: {
+          pivot: [0, 0.68, 0.34],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.08, 0, 0.24, 0.46, 0.24, GRN);
+            // Iconic giant pink flower collar!
+            addBox(b, 0, 0.04, 0.02, 0.68, 0.12, 0.68, PNK);
+            addBox(b, 0, 0.11, 0.02, 0.44, 0.06, 0.44, YEL);
+            addBox(b, 0, 0.38, 0.08, 0.28, 0.24, 0.32, GRN);
+            addBox(b, -0.09, 0.56, 0.18, 0.04, 0.18, 0.04, YEL);
+            addBox(b, 0.09, 0.56, 0.18, 0.04, 0.18, 0.04, YEL);
+            addEyes(b, 0.4, 0.245, 0.1, 0.065, BLK);
+          }),
+        },
+        tail: { pivot: [0, 0.42, -0.38], geo: buildGeo(function (b) { addBox(b, 0, 0, -0.2, 0.18, 0.16, 0.36, GRN); }) },
+        legFL: { pivot: [-0.16, 0.22, 0.22], geo: buildGeo(function (b) { addBox(b, 0, -0.11, 0, 0.14, 0.24, 0.14, GRN); }) },
+        legFR: { pivot: [0.16, 0.22, 0.22], geo: buildGeo(function (b) { addBox(b, 0, -0.11, 0, 0.14, 0.24, 0.14, GRN); }) },
+        legBL: { pivot: [-0.16, 0.22, -0.22], geo: buildGeo(function (b) { addBox(b, 0, -0.11, 0, 0.14, 0.24, 0.14, GRN); }) },
+        legBR: { pivot: [0.16, 0.22, -0.22], geo: buildGeo(function (b) { addBox(b, 0, -0.11, 0, 0.14, 0.24, 0.14, GRN); }) },
+      };
+    },
+
+    // Typhlosion (#157): tall navy-and-cream fiery badger with roaring glowing red-yellow back flame collar!
+    p157: function () {
+      const NAVY = 0x344868;
+      const CRM = 0xf8e4a0;
+      const FLM = 0xff5420;
+      const YEL = 0xffe048;
+      return {
+        body: {
+          pivot: [0, 0.56, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.48, 0.6, 0.4, NAVY);
+            addBox(b, 0, 0.0, 0.205, 0.36, 0.5, 0.03, CRM);
+          }),
+        },
+        flames: {
+          parent: "body",
+          pivot: [0, 0.32, -0.18],
+          glow: true,
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.08, 0, 0.56, 0.26, 0.22, FLM);
+            addBox(b, -0.2, 0.22, 0.02, 0.16, 0.16, 0.16, YEL);
+            addBox(b, 0.2, 0.22, 0.02, 0.16, 0.16, 0.16, YEL);
+            addBox(b, 0, 0.26, 0.02, 0.2, 0.2, 0.16, YEL);
+          }),
+        },
+        head: {
+          pivot: [0, 0.9, 0.06],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0.04, 0.34, 0.26, 0.36, NAVY);
+            addBox(b, 0, 0.02, 0.12, 0.3, 0.1, 0.28, CRM);
+            addEyes(b, 0.14, 0.225, 0.11, 0.065, 0xd83838);
+          }),
+        },
+        wingL: { pivot: [-0.28, 0.66, 0.04], geo: buildGeo(function (b) { addBox(b, -0.06, -0.12, 0.08, 0.12, 0.28, 0.12, NAVY); }) },
+        wingR: { pivot: [0.28, 0.66, 0.04], geo: buildGeo(function (b) { addBox(b, 0.06, -0.12, 0.08, 0.12, 0.28, 0.12, NAVY); }) },
+        legL: { pivot: [-0.16, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.12, 0.04, 0.16, 0.24, 0.22, NAVY); }) },
+        legR: { pivot: [0.16, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.12, 0.04, 0.16, 0.24, 0.22, NAVY); }) },
+      };
+    },
+
+    // Feraligatr (#160): massive blue alligator with wide yellow-lined jaw, cream chest V-scales & red back crests!
+    p160: function () {
+      const BLU = 0x4490cc;
+      const CRM = 0xf4dc84;
+      const RED = 0xe84444;
+      const WHT = 0xf8f8f0;
+      return {
+        body: {
+          pivot: [0, 0.58, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.56, 0.58, 0.44, BLU);
+            addBox(b, 0, 0.02, 0.225, 0.4, 0.44, 0.03, CRM);
+            addBox(b, 0, 0.2, -0.25, 0.12, 0.22, 0.14, RED);
+            addBox(b, 0, -0.06, -0.25, 0.12, 0.22, 0.14, RED);
+          }),
+        },
+        head: {
+          pivot: [0, 0.92, 0.08],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.14, 0.12, 0.42, 0.24, 0.5, BLU);
+            addBox(b, 0, 0.02, 0.16, 0.4, 0.09, 0.44, WHT);
+            addBox(b, 0, 0.28, -0.06, 0.12, 0.14, 0.26, RED);
+            addEyes(b, 0.18, 0.375, 0.13, 0.075, RED);
+          }),
+        },
+        wingL: { pivot: [-0.34, 0.68, 0.04], geo: buildGeo(function (b) { addBox(b, -0.1, -0.14, 0.08, 0.18, 0.34, 0.18, BLU); }) },
+        wingR: { pivot: [0.34, 0.68, 0.04], geo: buildGeo(function (b) { addBox(b, 0.1, -0.14, 0.08, 0.18, 0.34, 0.18, BLU); }) },
+        tail: { pivot: [0, 0.38, -0.26], geo: buildGeo(function (b) { addBox(b, 0, -0.02, -0.28, 0.28, 0.22, 0.5, BLU); addBox(b, 0, 0.14, -0.3, 0.1, 0.14, 0.22, RED); }) },
+        legL: { pivot: [-0.18, 0.28, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.14, 0.04, 0.2, 0.28, 0.24, BLU); }) },
+        legR: { pivot: [0.18, 0.28, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.14, 0.04, 0.2, 0.28, 0.24, BLU); }) },
+      };
+    },
+
+    // Noctowl (#164): regal brown owl with big yellow eyes, V-shaped black eyebrow horns & cream patterned belly!
+    p164: function () {
+      const BRN = 0x8c6440;
+      const CRM = 0xf4e4c0;
+      const BLK = 0x242024;
+      const YEL = 0xf4cc3c;
+      return {
+        body: {
+          pivot: [0, 0.52, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.42, 0.52, 0.38, BRN);
+            addBox(b, 0, -0.04, 0.195, 0.32, 0.38, 0.03, CRM);
+          }),
+        },
+        head: {
+          pivot: [0, 0.84, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.34, 0.28, 0.32, BRN);
+            addBox(b, 0, 0.08, 0.2, 0.1, 0.1, 0.12, 0x5c4434);
+            // Iconic V-shaped dark horn eyebrows!
+            addBox(b, -0.14, 0.28, 0.12, 0.14, 0.1, 0.08, BLK);
+            addBox(b, 0.14, 0.28, 0.12, 0.14, 0.1, 0.08, BLK);
+            addEyes(b, 0.14, 0.165, 0.09, 0.08, YEL);
+          }),
+        },
+        wingL: { pivot: [-0.22, 0.62, 0], geo: buildGeo(function (b) { addBox(b, -0.34, 0.04, -0.04, 0.62, 0.08, 0.3, BRN); }) },
+        wingR: { pivot: [0.22, 0.62, 0], geo: buildGeo(function (b) { addBox(b, 0.34, 0.04, -0.04, 0.62, 0.08, 0.3, BRN); }) },
+        tail: { pivot: [0, 0.38, -0.2], geo: buildGeo(function (b) { addBox(b, 0, 0, -0.18, 0.24, 0.07, 0.32, BRN); }) },
+        legL: { pivot: [-0.1, 0.2, 0.02], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.02, 0.09, 0.2, 0.12, 0x5c4434); }) },
+        legR: { pivot: [0.1, 0.2, 0.02], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.02, 0.09, 0.2, 0.12, 0x5c4434); }) },
+      };
+    },
+
+    // Crobat (#169): sleek purple 4-winged X-bat with fierce yellow eyes & grinning fangs!
+    p169: function () {
+      const PRP = 0x7854a8;
+      const DRK = 0x4c3474;
+      const YEL = 0xf4d438;
+      const WHT = 0xf8f8f4;
+      return {
+        body: {
+          pivot: [0, 0.72, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.36, 0.36, 0.34, PRP);
+            addBox(b, -0.12, 0.24, 0, 0.09, 0.16, 0.07, PRP);
+            addBox(b, 0.12, 0.24, 0, 0.09, 0.16, 0.07, PRP);
+            addBox(b, 0, -0.06, 0.175, 0.22, 0.06, 0.02, WHT);
+            addEyes(b, 0.08, 0.175, 0.1, 0.07, YEL);
+          }),
+        },
+        wingL: { pivot: [-0.19, 0.78, 0], geo: buildGeo(function (b) { addBox(b, -0.34, 0.14, -0.02, 0.62, 0.22, 0.06, DRK); addBox(b, -0.26, -0.18, -0.02, 0.46, 0.16, 0.05, DRK); }) },
+        wingR: { pivot: [0.19, 0.78, 0], geo: buildGeo(function (b) { addBox(b, 0.34, 0.14, -0.02, 0.62, 0.22, 0.06, DRK); addBox(b, 0.26, -0.18, -0.02, 0.46, 0.16, 0.05, DRK); }) },
+      };
+    },
+
+    // Lanturn (#171): deep-blue anglerfish with yellow belly & iconic glowing twin yellow lantern bulbs!
+    p171: function () {
+      const BLU = 0x3c68b8;
+      const YEL = 0xf8e858;
+      const DRK = 0x243c70;
+      return {
+        body: {
+          pivot: [0, 0.34, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.44, 0.32, 0.56, BLU);
+            addBox(b, 0, -0.12, 0.02, 0.38, 0.1, 0.46, YEL);
+            addBox(b, 0, 0.12, 0.285, 0.36, 0.12, 0.02, DRK);
+            addBox(b, 0, 0.22, -0.06, 0.08, 0.14, 0.22, DRK);
+            addEyes(b, 0.06, 0.285, 0.13, 0.075, YEL);
+          }),
+        },
+        lantern: {
+          parent: "body",
+          pivot: [0, 0.24, 0.24],
+          glow: true,
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.14, -0.12, 0.05, 0.24, 0.05, BLU);
+            addBox(b, 0, 0.26, 0.06, 0.05, 0.05, 0.34, BLU);
+            addBox(b, -0.1, 0.22, 0.2, 0.12, 0.12, 0.12, YEL);
+            addBox(b, 0.1, 0.22, 0.2, 0.12, 0.12, 0.12, YEL);
+          }),
+        },
+        wingL: { pivot: [-0.24, 0.3, 0.04], geo: buildGeo(function (b) { addBox(b, -0.14, 0, -0.04, 0.24, 0.06, 0.18, DRK); }) },
+        wingR: { pivot: [0.24, 0.3, 0.04], geo: buildGeo(function (b) { addBox(b, 0.14, 0, -0.04, 0.24, 0.06, 0.18, DRK); }) },
+        tail: { pivot: [0, 0.34, -0.3], geo: buildGeo(function (b) { addBox(b, 0, 0.02, -0.18, 0.14, 0.2, 0.32, BLU); addBox(b, 0, 0.02, -0.32, 0.28, 0.08, 0.14, YEL); }) },
+      };
+    },
+
+    // Pichu (#172): tiny pale-yellow baby Pikachu with huge black-edged diamond ears, pink cheeks & black neck tuft!
+    p172: function () {
+      const YEL = 0xf8dc48;
+      const BLK = 0x24242c;
+      const PNK = 0xf08898;
+      return {
+        body: { pivot: [0, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.26, 0.24, 0.24, YEL); addBox(b, 0, 0.12, 0.08, 0.28, 0.09, 0.14, BLK); }) },
+        head: {
+          pivot: [0, 0.4, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.32, 0.26, 0.28, YEL);
+            addBox(b, -0.12, 0.08, 0.145, 0.09, 0.07, 0.02, PNK);
+            addBox(b, 0.12, 0.08, 0.145, 0.09, 0.07, 0.02, PNK);
+            addEyes(b, 0.14, 0.145, 0.09, 0.07, BLK);
+          }),
+        },
+        earL: { parent: "head", pivot: [-0.14, 0.24, 0], geo: buildGeo(function (b) { addBox(b, -0.06, 0.16, 0, 0.16, 0.3, 0.06, BLK); addBox(b, -0.06, 0.15, 0.01, 0.09, 0.18, 0.065, YEL); }) },
+        earR: { parent: "head", pivot: [0.14, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0.06, 0.16, 0, 0.16, 0.3, 0.06, BLK); addBox(b, 0.06, 0.15, 0.01, 0.09, 0.18, 0.065, YEL); }) },
+        tail: { pivot: [0, 0.2, -0.13], geo: buildGeo(function (b) { addBox(b, 0, 0.08, -0.08, 0.08, 0.18, 0.06, BLK); }) },
+        legL: { pivot: [-0.08, 0.12, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.06, 0.02, 0.08, 0.12, 0.12, YEL); }) },
+        legR: { pivot: [0.08, 0.12, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.06, 0.02, 0.08, 0.12, 0.12, YEL); }) },
+      };
+    },
+
+    // Togetic (#176): white fairy with red/blue egg triangles on torso, 3 head spikes & cute angel wings!
+    p176: function () {
+      const WHT = 0xf6f6f2;
+      const RED = 0xe84444;
+      const BLU = 0x4c94dc;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.44, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.3, 0.36, 0.26, WHT);
+            addBox(b, -0.07, 0.04, 0.135, 0.09, 0.09, 0.02, RED);
+            addBox(b, 0.07, -0.04, 0.135, 0.09, 0.09, 0.02, BLU);
+          }),
+        },
+        head: {
+          pivot: [0, 0.66, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.26, 0.24, 0.26, WHT);
+            addBox(b, 0, 0.3, 0, 0.08, 0.16, 0.08, WHT);
+            addBox(b, -0.1, 0.28, -0.02, 0.07, 0.14, 0.07, RED);
+            addBox(b, 0.1, 0.28, -0.02, 0.07, 0.14, 0.07, BLU);
+            addEyes(b, 0.12, 0.135, 0.08, 0.065, BLK);
+          }),
+        },
+        wingL: { pivot: [-0.17, 0.5, -0.08], geo: buildGeo(function (b) { addBox(b, -0.22, 0.08, -0.04, 0.38, 0.24, 0.05, WHT); }) },
+        wingR: { pivot: [0.17, 0.5, -0.08], geo: buildGeo(function (b) { addBox(b, 0.22, 0.08, -0.04, 0.38, 0.24, 0.05, WHT); }) },
+        legL: { pivot: [-0.08, 0.22, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.02, 0.09, 0.2, 0.13, WHT); }) },
+        legR: { pivot: [0.08, 0.22, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.02, 0.09, 0.2, 0.13, WHT); }) },
+      };
+    },
+
+    // Mareep (#179): fluffy cream wool sheep with blue face/ears/legs, striped ears & glowing yellow orb tail!
+    p179: function () {
+      const WOOL = 0xf6f4d0;
+      const BLU = 0x4c78c4;
+      const YEL = 0xffcc38;
+      const BLK = 0x222228;
+      return {
+        body: { pivot: [0, 0.34, 0], geo: buildGeo(function (b) { addBox(b, 0, 0.02, -0.02, 0.48, 0.4, 0.56, WOOL); }) },
+        head: {
+          pivot: [0, 0.44, 0.28],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.04, 0.08, 0.28, 0.24, 0.26, BLU);
+            addBox(b, 0, 0.2, 0.06, 0.3, 0.14, 0.26, WOOL);
+            addBox(b, -0.2, 0.08, 0.04, 0.16, 0.08, 0.08, YEL);
+            addBox(b, 0.2, 0.08, 0.04, 0.16, 0.08, 0.08, YEL);
+            addEyes(b, 0.08, 0.215, 0.09, 0.06, BLK);
+          }),
+        },
+        tail: { pivot: [0, 0.36, -0.32], glow: true, geo: buildGeo(function (b) { addBox(b, 0, 0.06, -0.12, 0.08, 0.08, 0.2, BLU); addBox(b, 0, 0.1, -0.26, 0.16, 0.16, 0.16, YEL); }) },
+        legFL: { pivot: [-0.14, 0.14, 0.16], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0, 0.11, 0.16, 0.11, BLU); }) },
+        legFR: { pivot: [0.14, 0.14, 0.16], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0, 0.11, 0.16, 0.11, BLU); }) },
+        legBL: { pivot: [-0.14, 0.14, -0.18], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0, 0.11, 0.16, 0.11, BLU); }) },
+        legBR: { pivot: [0.14, 0.14, -0.18], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0, 0.11, 0.16, 0.11, BLU); }) },
+      };
+    },
+
+    // Ampharos (#181): tall yellow giraffe-sheep with black neck/tail rings, white belly & glowing red gems!
+    p181: function () {
+      const YEL = 0xf8d43c;
+      const WHT = 0xf6f6f0;
+      const BLK = 0x24242c;
+      const RED = 0xff3434;
+      return {
+        body: { pivot: [0, 0.52, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.36, 0.48, 0.34, YEL); addBox(b, 0, -0.02, 0.175, 0.28, 0.38, 0.02, WHT); }) },
+        head: {
+          pivot: [0, 0.84, 0.04],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.06, 0, 0.18, 0.26, 0.18, YEL);
+            addBox(b, 0, 0.1, 0, 0.19, 0.07, 0.19, BLK);
+            addBox(b, 0, 0.28, 0.04, 0.28, 0.24, 0.3, YEL);
+            addBox(b, -0.14, 0.38, -0.06, 0.08, 0.18, 0.12, BLK);
+            addBox(b, 0.14, 0.38, -0.06, 0.08, 0.18, 0.12, BLK);
+            addEyes(b, 0.28, 0.195, 0.09, 0.065, BLK);
+          }),
+        },
+        gem: { parent: "head", pivot: [0, 0.38, 0.195], glow: true, geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.09, 0.09, 0.05, RED); }) },
+        tail: { pivot: [0, 0.38, -0.18], glow: true, geo: buildGeo(function (b) { addBox(b, 0, 0, -0.22, 0.1, 0.1, 0.4, YEL); addBox(b, 0, 0, -0.26, 0.11, 0.11, 0.08, BLK); addBox(b, 0, 0.02, -0.46, 0.16, 0.16, 0.16, RED); }) },
+        wingL: { pivot: [-0.22, 0.66, 0], geo: buildGeo(function (b) { addBox(b, -0.06, -0.1, 0.04, 0.1, 0.26, 0.1, YEL); }) },
+        wingR: { pivot: [0.22, 0.66, 0], geo: buildGeo(function (b) { addBox(b, 0.06, -0.1, 0.04, 0.1, 0.26, 0.1, YEL); }) },
+        legL: { pivot: [-0.12, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.12, 0.02, 0.12, 0.24, 0.16, YEL); }) },
+        legR: { pivot: [0.12, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.12, 0.02, 0.12, 0.24, 0.16, YEL); }) },
+      };
+    },
+
+    // Bellossom (#182): cute green hula sprite with twin red head flowers, yellow collar & layered leaf skirt!
+    p182: function () {
+      const GRN = 0x58b848;
+      const YEL = 0xf4d438;
+      const RED = 0xe84444;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.28, 0],
+          geo: buildGeo(function (b) {
+            // Layered green & yellow hula leaf skirt!
+            addBox(b, 0, -0.06, 0, 0.42, 0.22, 0.42, GRN);
+            addBox(b, 0, 0.04, 0, 0.34, 0.12, 0.34, YEL);
+            addBox(b, 0, 0.14, 0, 0.26, 0.14, 0.24, GRN);
+          }),
+        },
+        head: {
+          pivot: [0, 0.48, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.28, 0.26, 0.26, GRN);
+            // Twin bright-red hibiscus flowers on head!
+            addBox(b, -0.16, 0.22, 0, 0.14, 0.14, 0.12, RED);
+            addBox(b, 0.16, 0.22, 0, 0.14, 0.14, 0.12, RED);
+            addEyes(b, 0.12, 0.135, 0.08, 0.06, BLK);
+          }),
+        },
+      };
+    },
+
+    // Azumarill (#184): plump blue water bunny with tall pink-lined ears, white bubble belly & orb tail!
+    p184: function () {
+      const BLU = 0x4898dc;
+      const WHT = 0xf6f8fc;
+      const PNK = 0xf08898;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.36, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.44, 0.42, 0.42, BLU);
+            addBox(b, 0, -0.04, 0.215, 0.32, 0.28, 0.03, WHT);
+            addEyes(b, 0.11, 0.215, 0.11, 0.07, BLK);
+          }),
+        },
+        earL: { parent: "body", pivot: [-0.14, 0.22, 0], geo: buildGeo(function (b) { addBox(b, 0, 0.22, 0, 0.1, 0.42, 0.08, BLU); addBox(b, 0, 0.22, 0.045, 0.06, 0.3, 0.02, PNK); }) },
+        earR: { parent: "body", pivot: [0.14, 0.22, 0], geo: buildGeo(function (b) { addBox(b, 0, 0.22, 0, 0.1, 0.42, 0.08, BLU); addBox(b, 0, 0.22, 0.045, 0.06, 0.3, 0.02, PNK); }) },
+        tail: { pivot: [0, 0.3, -0.22], geo: buildGeo(function (b) { addBox(b, 0, 0.04, -0.14, 0.05, 0.05, 0.24, BLK); addBox(b, 0, 0.08, -0.3, 0.2, 0.2, 0.2, BLU); }) },
+        legL: { pivot: [-0.12, 0.14, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0.04, 0.12, 0.14, 0.18, BLU); }) },
+        legR: { pivot: [0.12, 0.14, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0.04, 0.12, 0.14, 0.18, BLU); }) },
+      };
+    },
+
+    // Sudowoodo (#185): brown fake-tree rock creature with Y-shaped branch head, yellow spots & leafy ball hands!
+    p185: function () {
+      const BRN = 0xa47c48;
+      const GRN = 0x58a844;
+      const YEL = 0xf4d448;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.56, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.02, 0, 0.28, 0.62, 0.26, BRN);
+            addBox(b, -0.08, 0.08, 0.135, 0.08, 0.08, 0.02, YEL);
+            addBox(b, 0.08, -0.08, 0.135, 0.08, 0.08, 0.02, YEL);
+            // Y-shaped branch head crest
+            addBox(b, 0, 0.42, 0, 0.12, 0.2, 0.12, BRN);
+            addBox(b, -0.1, 0.54, 0, 0.09, 0.18, 0.09, BRN);
+            addBox(b, 0.1, 0.54, 0, 0.09, 0.18, 0.09, BRN);
+            addEyes(b, 0.2, 0.135, 0.08, 0.06, BLK);
+          }),
+        },
+        wingL: { pivot: [-0.16, 0.68, 0], geo: buildGeo(function (b) { addBox(b, -0.14, 0.04, 0, 0.24, 0.09, 0.09, BRN); addBox(b, -0.28, 0.04, 0, 0.18, 0.18, 0.18, GRN); }) },
+        wingR: { pivot: [0.16, 0.68, 0], geo: buildGeo(function (b) { addBox(b, 0.14, 0.04, 0, 0.24, 0.09, 0.09, BRN); addBox(b, 0.28, 0.04, 0, 0.18, 0.18, 0.18, GRN); }) },
+        legL: { pivot: [-0.1, 0.22, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.11, 0.02, 0.1, 0.22, 0.12, BRN); }) },
+        legR: { pivot: [0.1, 0.22, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.11, 0.02, 0.1, 0.22, 0.12, BRN); }) },
+      };
+    },
+
+    // --- High-Fidelity Official Models (#186-#245) ---
+
+    // Politoed (#186): cheerful green frog with yellow chest swirl, pink cheeks & curled blue-green head antenna!
+    p186: function () {
+      const GRN = 0x58c058;
+      const YEL = 0xf4e878;
+      const PNK = 0xf088a4;
+      const BLU = 0x3898c8;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.42, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.42, 0.42, 0.36, GRN);
+            addBox(b, 0, -0.02, 0.185, 0.32, 0.3, 0.03, YEL);
+            addBox(b, 0, -0.02, 0.205, 0.14, 0.14, 0.02, GRN);
+          }),
+        },
+        head: {
+          pivot: [0, 0.68, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.36, 0.26, 0.32, GRN);
+            addBox(b, 0, 0.06, 0.165, 0.3, 0.1, 0.02, YEL);
+            addBox(b, -0.14, 0.1, 0.165, 0.07, 0.06, 0.02, PNK);
+            addBox(b, 0.14, 0.1, 0.165, 0.07, 0.06, 0.02, PNK);
+            // Iconic curled blue antenna
+            addBox(b, 0, 0.32, 0, 0.07, 0.18, 0.07, BLU);
+            addBox(b, 0.06, 0.38, 0.04, 0.09, 0.07, 0.09, BLU);
+            addEyes(b, 0.16, 0.165, 0.11, 0.07, BLK);
+          }),
+        },
+        wingL: { pivot: [-0.24, 0.5, 0], geo: buildGeo(function (b) { addBox(b, -0.08, -0.08, 0.06, 0.12, 0.24, 0.12, GRN); }) },
+        wingR: { pivot: [0.24, 0.5, 0], geo: buildGeo(function (b) { addBox(b, 0.08, -0.08, 0.06, 0.12, 0.24, 0.12, GRN); }) },
+        legL: { pivot: [-0.14, 0.2, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.04, 0.14, 0.2, 0.22, GRN); }) },
+        legR: { pivot: [0.14, 0.2, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.04, 0.14, 0.2, 0.22, GRN); }) },
+      };
+    },
+
+    // Jumpluff (#189): blue floating dandelion sprite with 3 huge fluffy white cotton-ball puffs!
+    p189: function () {
+      const BLU = 0x5888d4;
+      const WHT = 0xf6f8fc;
+      const YEL = 0xf4d444;
+      const RED = 0xe84444;
+      return {
+        body: {
+          pivot: [0, 0.62, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.28, 0.28, 0.28, BLU);
+            addBox(b, 0, -0.05, 0.145, 0.12, 0.05, 0.02, YEL);
+            addEyes(b, 0.05, 0.145, 0.085, 0.06, RED);
+            // Giant fluffy head cotton puff
+            addBox(b, 0, 0.3, 0, 0.38, 0.32, 0.38, WHT);
+            // Floating stubby feet
+            addBox(b, -0.08, -0.2, 0, 0.08, 0.14, 0.08, BLU);
+            addBox(b, 0.08, -0.2, 0, 0.08, 0.14, 0.08, BLU);
+          }),
+        },
+        wingL: { pivot: [-0.22, 0.66, 0], geo: buildGeo(function (b) { addBox(b, -0.16, 0.02, 0, 0.32, 0.3, 0.32, WHT); }) },
+        wingR: { pivot: [0.22, 0.66, 0], geo: buildGeo(function (b) { addBox(b, 0.16, 0.02, 0, 0.32, 0.3, 0.32, WHT); }) },
+      };
+    },
+
+    // Aipom (#190): purple monkey with big cream-lined ears, wide grin & iconic giant 3-fingered tail hand!
+    p190: function () {
+      const PRP = 0x9c68c4;
+      const CRM = 0xf4e4a8;
+      const BLK = 0x222228;
+      return {
+        body: { pivot: [0, 0.34, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.28, 0.3, 0.26, PRP); addBox(b, 0, -0.02, 0.135, 0.2, 0.22, 0.02, CRM); }) },
+        head: {
+          pivot: [0, 0.56, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.32, 0.28, 0.28, PRP);
+            addBox(b, 0, 0.08, 0.145, 0.26, 0.16, 0.02, CRM);
+            addBox(b, -0.22, 0.14, 0, 0.14, 0.16, 0.06, PRP);
+            addBox(b, -0.22, 0.14, 0.035, 0.08, 0.1, 0.02, CRM);
+            addBox(b, 0.22, 0.14, 0, 0.14, 0.16, 0.06, PRP);
+            addBox(b, 0.22, 0.14, 0.035, 0.08, 0.1, 0.02, CRM);
+            addEyes(b, 0.12, 0.16, 0.085, 0.07, BLK);
+          }),
+        },
+        tail: {
+          pivot: [0, 0.3, -0.16],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.18, -0.12, 0.08, 0.38, 0.08, PRP);
+            // Giant iconic 3-fingered cream tail-hand!
+            addBox(b, 0, 0.44, -0.12, 0.26, 0.22, 0.12, CRM);
+            addBox(b, -0.09, 0.58, -0.12, 0.06, 0.12, 0.08, CRM);
+            addBox(b, 0, 0.6, -0.12, 0.06, 0.14, 0.08, CRM);
+            addBox(b, 0.09, 0.58, -0.12, 0.06, 0.12, 0.08, CRM);
+          }),
+        },
+        legL: { pivot: [-0.09, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.02, 0.1, 0.18, 0.14, PRP); }) },
+        legR: { pivot: [0.09, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.02, 0.1, 0.18, 0.14, PRP); }) },
+      };
+    },
+
+    // Quagsire (#195): derpy smiling sky-blue salamander with dark-purple dorsal fin & wide friendly grin!
+    p195: function () {
+      const BLU = 0x5ca8dc;
+      const PRP = 0x4c4884;
+      const BLK = 0x1e1c24;
+      return {
+        body: {
+          pivot: [0, 0.44, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.46, 0.54, 0.38, BLU);
+            addBox(b, 0, 0.08, -0.22, 0.14, 0.44, 0.12, PRP);
+          }),
+        },
+        head: {
+          pivot: [0, 0.78, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.42, 0.26, 0.34, BLU);
+            addBox(b, 0, 0.06, 0.175, 0.28, 0.04, 0.02, BLK);
+            addEyes(b, 0.16, 0.175, 0.12, 0.055, BLK);
+          }),
+        },
+        wingL: { pivot: [-0.26, 0.56, 0], geo: buildGeo(function (b) { addBox(b, -0.08, -0.08, 0.06, 0.14, 0.24, 0.14, BLU); }) },
+        wingR: { pivot: [0.26, 0.56, 0], geo: buildGeo(function (b) { addBox(b, 0.08, -0.08, 0.06, 0.14, 0.24, 0.14, BLU); }) },
+        tail: { pivot: [0, 0.28, -0.22], geo: buildGeo(function (b) { addBox(b, 0, -0.04, -0.22, 0.22, 0.22, 0.42, BLU); addBox(b, 0, 0.1, -0.22, 0.09, 0.12, 0.38, PRP); }) },
+        legL: { pivot: [-0.14, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.04, 0.14, 0.18, 0.2, BLU); }) },
+        legR: { pivot: [0.14, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.04, 0.14, 0.18, 0.2, BLU); }) },
+      };
+    },
+
+    // Murkrow (#198): dark navy-black crow with iconic witch-hat feather crest, yellow beak & broom tail!
+    p198: function () {
+      const BLK = 0x282c3c;
+      const YEL = 0xf4cc38;
+      const RED = 0xd83844;
+      return {
+        body: { pivot: [0, 0.38, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.3, 0.32, 0.32, BLK); }) },
+        head: {
+          pivot: [0, 0.58, 0.04],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0, 0.28, 0.24, 0.28, BLK);
+            // Iconic wide witch-hat feather crest!
+            addBox(b, 0, 0.26, -0.02, 0.44, 0.09, 0.42, BLK);
+            addBox(b, 0, 0.36, -0.06, 0.2, 0.16, 0.24, BLK);
+            addBox(b, 0, 0.08, 0.2, 0.1, 0.08, 0.14, YEL);
+            addEyes(b, 0.13, 0.145, 0.09, 0.065, RED);
+          }),
+        },
+        wingL: { pivot: [-0.18, 0.44, 0], geo: buildGeo(function (b) { addBox(b, -0.22, 0.02, -0.04, 0.42, 0.07, 0.24, BLK); }) },
+        wingR: { pivot: [0.18, 0.44, 0], geo: buildGeo(function (b) { addBox(b, 0.22, 0.02, -0.04, 0.42, 0.07, 0.24, BLK); }) },
+        tail: { pivot: [0, 0.32, -0.18], geo: buildGeo(function (b) { addBox(b, 0, 0, -0.2, 0.22, 0.08, 0.34, BLK); }) },
+        legL: { pivot: [-0.08, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.02, 0.07, 0.18, 0.11, YEL); }) },
+        legR: { pivot: [0.08, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.02, 0.07, 0.18, 0.11, YEL); }) },
+      };
+    },
+
+    // Slowking (#199): pink bipedal hippo with red/white striped royal ruff collar & gray Shellder crown with red gem!
+    p199: function () {
+      const PNK = 0xf498b4;
+      const CRM = 0xf8ecd4;
+      const GRY = 0x8c94a4;
+      const RED = 0xe84444;
+      const WHT = 0xf4f4f0;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.46, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.46, 0.48, 0.4, PNK);
+            addBox(b, 0, -0.02, 0.205, 0.34, 0.36, 0.03, CRM);
+            // Iconic red & white royal ruff collar
+            addBox(b, 0, 0.24, 0, 0.56, 0.12, 0.48, WHT);
+            addBox(b, 0, 0.25, 0, 0.58, 0.05, 0.5, RED);
+          }),
+        },
+        head: {
+          pivot: [0, 0.78, 0.04],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0, 0.34, 0.26, 0.32, PNK);
+            addBox(b, 0, 0.06, 0.19, 0.28, 0.14, 0.12, CRM);
+            // Iconic gray Shellder crown with bright red gem!
+            addBox(b, 0, 0.34, 0, 0.34, 0.24, 0.32, GRY);
+            addBox(b, 0, 0.34, 0.17, 0.12, 0.12, 0.05, RED);
+            addEyes(b, 0.14, 0.165, 0.1, 0.07, BLK);
+          }),
+        },
+        wingL: { pivot: [-0.26, 0.56, 0], geo: buildGeo(function (b) { addBox(b, -0.08, -0.1, 0.06, 0.12, 0.26, 0.12, PNK); }) },
+        wingR: { pivot: [0.26, 0.56, 0], geo: buildGeo(function (b) { addBox(b, 0.08, -0.1, 0.06, 0.12, 0.26, 0.12, PNK); }) },
+        tail: { pivot: [0, 0.28, -0.22], geo: buildGeo(function (b) { addBox(b, 0, 0, -0.22, 0.14, 0.14, 0.38, PNK); }) },
+        legL: { pivot: [-0.14, 0.2, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.02, 0.14, 0.2, 0.18, PNK); }) },
+        legR: { pivot: [0.14, 0.2, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.02, 0.14, 0.2, 0.18, PNK); }) },
+      };
+    },
+
+    // Misdreavus (#200): floating dark-teal ghost with flowing magenta hair wisps & glowing red-pearl necklace!
+    p200: function () {
+      const TEAL = 0x3c587c;
+      const MAG = 0xe84868;
+      const RED = 0xff3448;
+      return {
+        body: {
+          pivot: [0, 0.62, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.34, 0.32, 0.32, TEAL);
+            addBox(b, 0, -0.12, 0, 0.38, 0.22, 0.32, TEAL);
+            addBox(b, -0.22, 0.22, -0.02, 0.16, 0.28, 0.14, MAG);
+            addBox(b, 0.22, 0.22, -0.02, 0.16, 0.28, 0.14, MAG);
+            addBox(b, 0, 0.32, -0.04, 0.24, 0.14, 0.18, MAG);
+            addEyes(b, 0.14, 0.165, 0.09, 0.075, RED);
+          }),
+        },
+        pearls: {
+          parent: "body",
+          pivot: [0, -0.02, 0.17],
+          glow: true,
+          geo: buildGeo(function (b) {
+            addBox(b, -0.12, 0.02, 0, 0.08, 0.08, 0.05, RED);
+            addBox(b, 0, 0, 0.02, 0.09, 0.09, 0.05, RED);
+            addBox(b, 0.12, 0.02, 0, 0.08, 0.08, 0.05, RED);
+          }),
+        },
+      };
+    },
+
+    // Unown (#201): iconic flat black hieroglyphic 'A' symbol with single big white staring eye in center!
+    p201: function () {
+      const BLK = 0x24242c;
+      const WHT = 0xf4f4f0;
+      return {
+        body: {
+          pivot: [0, 0.68, 0],
+          geo: buildGeo(function (b) {
+            // Flat 'A' glyph silhouette
+            addBox(b, 0, 0.0, 0, 0.32, 0.32, 0.09, BLK);
+            addBox(b, 0, 0.24, 0, 0.08, 0.2, 0.08, BLK);
+            addBox(b, -0.18, -0.16, 0, 0.08, 0.24, 0.08, BLK);
+            addBox(b, 0.18, -0.16, 0, 0.08, 0.24, 0.08, BLK);
+            addBox(b, -0.1, 0.16, 0, 0.08, 0.18, 0.08, BLK);
+            addBox(b, 0.1, 0.16, 0, 0.08, 0.18, 0.08, BLK);
+            // Single staring white eye
+            addBox(b, 0, 0, 0.05, 0.18, 0.18, 0.02, WHT);
+            addBox(b, 0, 0, 0.065, 0.07, 0.07, 0.015, BLK);
+          }),
+        },
+      };
+    },
+
+    // Steelix (#208): giant segmented silver iron serpent with jutting steel jaw, red eyes & iron body spikes!
+    p208: function () {
+      const SLV = 0x9ca4b0;
+      const DRK = 0x646c78;
+      const RED = 0xd83838;
+      return {
+        body: {
+          pivot: [0, 0.48, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.16, 0.14, 0.44, 0.62, 0.44, SLV);
+            addBox(b, 0, -0.18, -0.22, 0.42, 0.4, 0.44, DRK);
+            addBox(b, -0.3, 0.2, 0.14, 0.18, 0.12, 0.12, DRK);
+            addBox(b, 0.3, 0.2, 0.14, 0.18, 0.12, 0.12, DRK);
+          }),
+        },
+        head: {
+          pivot: [0, 0.96, 0.2],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.18, 0.12, 0.48, 0.36, 0.56, SLV);
+            // Massive jutting iron lower jaw
+            addBox(b, 0, -0.02, 0.18, 0.52, 0.16, 0.62, DRK);
+            addBox(b, -0.16, 0.06, 0.38, 0.08, 0.09, 0.08, 0xf8f8f4);
+            addBox(b, 0.16, 0.06, 0.38, 0.08, 0.09, 0.08, 0xf8f8f4);
+            addEyes(b, 0.24, 0.405, 0.14, 0.08, RED);
+          }),
+        },
+        tail: { pivot: [0, 0.3, -0.46], geo: buildGeo(function (b) { addBox(b, 0, 0, -0.22, 0.34, 0.32, 0.44, SLV); addBox(b, 0, 0, -0.58, 0.22, 0.2, 0.34, DRK); }) },
+      };
+    },
+
+    // Shuckle (#213): rounded red Swiss-cheese shell with white-rimmed holes & yellow noodle head/legs peeking out!
+    p213: function () {
+      const RED = 0xd83834;
+      const YEL = 0xf4d848;
+      const WHT = 0xf4f4f0;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.32, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.06, -0.04, 0.48, 0.42, 0.46, RED);
+            addBox(b, -0.245, 0.12, -0.06, 0.03, 0.14, 0.14, WHT);
+            addBox(b, 0.245, 0.12, -0.06, 0.03, 0.14, 0.14, WHT);
+            addBox(b, 0, 0.275, -0.04, 0.16, 0.03, 0.16, WHT);
+          }),
+        },
+        head: {
+          pivot: [0, 0.36, 0.2],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.08, 0.08, 0.16, 0.2, 0.18, YEL);
+            addEyes(b, 0.1, 0.175, 0.055, 0.045, BLK);
+          }),
+        },
+        legFL: { pivot: [-0.16, 0.14, 0.14], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0.04, 0.09, 0.14, 0.14, YEL); }) },
+        legFR: { pivot: [0.16, 0.14, 0.14], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0.04, 0.09, 0.14, 0.14, YEL); }) },
+        legBL: { pivot: [-0.16, 0.14, -0.18], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0, 0.09, 0.14, 0.12, YEL); }) },
+        legBR: { pivot: [0.16, 0.14, -0.18], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0, 0.09, 0.14, 0.12, YEL); }) },
+      };
+    },
+
+    // Heracross (#214): deep-blue stag beetle with huge iconic Y-shaped forehead horn & yellow eyes!
+    p214: function () {
+      const BLU = 0x4468a8;
+      const BLU2 = 0x344c84;
+      const YEL = 0xf4cc44;
+      return {
+        body: { pivot: [0, 0.48, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.42, 0.44, 0.36, BLU); }) },
+        head: {
+          pivot: [0, 0.74, 0.04],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0, 0.34, 0.24, 0.28, BLU);
+            // Iconic giant Y-shaped beetle horn!
+            addBox(b, 0, 0.34, 0.04, 0.1, 0.28, 0.1, BLU2);
+            addBox(b, 0, 0.5, 0.04, 0.38, 0.09, 0.1, BLU2);
+            addEyes(b, 0.1, 0.145, 0.1, 0.07, YEL);
+          }),
+        },
+        wingL: { pivot: [-0.24, 0.58, 0], geo: buildGeo(function (b) { addBox(b, -0.08, -0.12, 0.04, 0.12, 0.3, 0.12, BLU2); }) },
+        wingR: { pivot: [0.24, 0.58, 0], geo: buildGeo(function (b) { addBox(b, 0.08, -0.12, 0.04, 0.12, 0.3, 0.12, BLU2); }) },
+        legL: { pivot: [-0.14, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.12, 0.02, 0.14, 0.24, 0.18, BLU2); }) },
+        legR: { pivot: [0.14, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.12, 0.02, 0.14, 0.24, 0.18, BLU2); }) },
+      };
+    },
+
+    // Sneasel (#215): dark-teal sharp-clawed weasel with single bright-red feather ear & gold forehead jewel!
+    p215: function () {
+      const TEAL = 0x3c5068;
+      const RED = 0xe84858;
+      const GLD = 0xf4d444;
+      const WHT = 0xf8f8f4;
+      return {
+        body: { pivot: [0, 0.36, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.24, 0.3, 0.22, TEAL); }) },
+        head: {
+          pivot: [0, 0.56, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.26, 0.24, 0.24, TEAL);
+            addBox(b, 0, 0.2, 0.125, 0.06, 0.06, 0.02, GLD);
+            // Iconic single red feather ear on left side!
+            addBox(b, -0.14, 0.32, -0.02, 0.08, 0.26, 0.06, RED);
+            addBox(b, 0.12, 0.26, 0, 0.07, 0.12, 0.06, TEAL);
+            addEyes(b, 0.12, 0.125, 0.08, 0.06, RED);
+          }),
+        },
+        wingL: { pivot: [-0.15, 0.44, 0], geo: buildGeo(function (b) { addBox(b, -0.05, -0.1, 0.06, 0.08, 0.22, 0.08, TEAL); addBox(b, -0.05, -0.2, 0.12, 0.09, 0.05, 0.14, WHT); }) },
+        wingR: { pivot: [0.15, 0.44, 0], geo: buildGeo(function (b) { addBox(b, 0.05, -0.1, 0.06, 0.08, 0.22, 0.08, TEAL); addBox(b, 0.05, -0.2, 0.12, 0.09, 0.05, 0.14, WHT); }) },
+        tail: { pivot: [0, 0.3, -0.12], geo: buildGeo(function (b) { addBox(b, 0, 0.08, -0.16, 0.08, 0.18, 0.24, RED); }) },
+        legL: { pivot: [-0.08, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.02, 0.08, 0.18, 0.12, TEAL); }) },
+        legR: { pivot: [0.08, 0.18, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.09, 0.02, 0.08, 0.18, 0.12, TEAL); }) },
+      };
+    },
+
+    // Teddiursa (#216): cute orange-brown teddy bear with cream snout & bright cream crescent moon on forehead!
+    p216: function () {
+      const BRN = 0xd49454;
+      const CRM = 0xf4e4b8;
+      const BLK = 0x222228;
+      return {
+        body: { pivot: [0, 0.28, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.3, 0.28, 0.26, BRN); }) },
+        head: {
+          pivot: [0, 0.46, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.34, 0.28, 0.3, BRN);
+            addBox(b, -0.15, 0.28, 0, 0.1, 0.1, 0.07, BRN);
+            addBox(b, 0.15, 0.28, 0, 0.1, 0.1, 0.07, BRN);
+            addBox(b, 0, 0.06, 0.155, 0.18, 0.12, 0.05, CRM);
+            // Iconic crescent moon forehead mark!
+            addBox(b, 0, 0.19, 0.155, 0.12, 0.08, 0.02, CRM);
+            addEyes(b, 0.12, 0.155, 0.09, 0.06, BLK);
+          }),
+        },
+        legL: { pivot: [-0.09, 0.14, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0.02, 0.1, 0.14, 0.12, BRN); }) },
+        legR: { pivot: [0.09, 0.14, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0.02, 0.1, 0.14, 0.12, BRN); }) },
+      };
+    },
+
+    // Ursaring (#217): massive brown grizzly bear with round ears & iconic bright yellow ring on chest!
+    p217: function () {
+      const BRN = 0x9c6c44;
+      const DRK = 0x5c3c24;
+      const YEL = 0xf4cc38;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.58, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.62, 0.66, 0.48, BRN);
+            // Iconic yellow chest ring!
+            addBox(b, 0, 0.12, 0.245, 0.28, 0.28, 0.02, YEL);
+            addBox(b, 0, 0.12, 0.26, 0.14, 0.14, 0.015, BRN);
+          }),
+        },
+        head: {
+          pivot: [0, 0.98, 0.04],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.42, 0.32, 0.36, BRN);
+            addBox(b, -0.19, 0.3, 0, 0.12, 0.12, 0.08, BRN);
+            addBox(b, 0.19, 0.3, 0, 0.12, 0.12, 0.08, BRN);
+            addBox(b, 0, 0.05, 0.19, 0.22, 0.14, 0.08, 0xd8c4a0);
+            addEyes(b, 0.16, 0.185, 0.11, 0.07, BLK);
+          }),
+        },
+        wingL: { pivot: [-0.36, 0.72, 0], geo: buildGeo(function (b) { addBox(b, -0.1, -0.18, 0.04, 0.2, 0.42, 0.2, BRN); }) },
+        wingR: { pivot: [0.36, 0.72, 0], geo: buildGeo(function (b) { addBox(b, 0.1, -0.18, 0.04, 0.2, 0.42, 0.2, BRN); }) },
+        legL: { pivot: [-0.18, 0.26, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0.02, 0.2, 0.26, 0.22, DRK); }) },
+        legR: { pivot: [0.18, 0.26, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0.02, 0.2, 0.26, 0.22, DRK); }) },
+      };
+    },
+
+    // Delibird (#225): red-and-white Santa penguin carrying its big white sack tail over its back!
+    p225: function () {
+      const RED = 0xd83838;
+      const WHT = 0xf6f6f2;
+      const YEL = 0xf4c838;
+      const BLK = 0x222228;
+      return {
+        body: { pivot: [0, 0.38, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.34, 0.42, 0.32, RED); addBox(b, 0, -0.02, 0.165, 0.24, 0.3, 0.02, WHT); }) },
+        head: {
+          pivot: [0, 0.64, 0.02],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0, 0.28, 0.24, 0.26, RED);
+            addBox(b, 0, 0.12, 0.135, 0.22, 0.16, 0.02, WHT);
+            addBox(b, 0, 0.08, 0.18, 0.1, 0.07, 0.1, YEL);
+            addEyes(b, 0.14, 0.15, 0.08, 0.055, BLK);
+          }),
+        },
+        // Iconic white gift sack tail
+        tail: { pivot: [0, 0.36, -0.18], geo: buildGeo(function (b) { addBox(b, 0, 0.06, -0.18, 0.32, 0.36, 0.26, WHT); }) },
+        legL: { pivot: [-0.1, 0.14, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0.04, 0.12, 0.1, 0.18, YEL); }) },
+        legR: { pivot: [0.1, 0.14, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.07, 0.04, 0.12, 0.1, 0.18, YEL); }) },
+      };
+    },
+
+    // Skarmory (#227): sleek silver steel condor with crested helmet head & bright-red blade-feathered wings!
+    p227: function () {
+      const SLV = 0xb4bcc4;
+      const DRK = 0x6c7480;
+      const RED = 0xd83838;
+      const YEL = 0xf4cc38;
+      return {
+        body: { pivot: [0, 0.56, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.34, 0.44, 0.4, SLV); }) },
+        head: {
+          pivot: [0, 0.86, 0.12],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0.04, 0.24, 0.22, 0.32, SLV);
+            addBox(b, 0, 0.06, 0.26, 0.09, 0.09, 0.22, DRK);
+            addBox(b, 0, 0.28, -0.08, 0.08, 0.2, 0.24, SLV);
+            addEyes(b, 0.12, 0.205, 0.09, 0.06, YEL);
+          }),
+        },
+        wingL: { pivot: [-0.19, 0.64, 0], geo: buildGeo(function (b) { addBox(b, -0.44, 0.08, -0.04, 0.82, 0.07, 0.32, SLV); addBox(b, -0.44, 0.06, -0.16, 0.78, 0.06, 0.14, RED); }) },
+        wingR: { pivot: [0.19, 0.64, 0], geo: buildGeo(function (b) { addBox(b, 0.44, 0.08, -0.04, 0.82, 0.07, 0.32, SLV); addBox(b, 0.44, 0.06, -0.16, 0.78, 0.06, 0.14, RED); }) },
+        tail: { pivot: [0, 0.46, -0.22], geo: buildGeo(function (b) { addBox(b, 0, 0.04, -0.22, 0.18, 0.07, 0.42, SLV); }) },
+        legL: { pivot: [-0.1, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.12, 0.02, 0.09, 0.24, 0.12, DRK); }) },
+        legR: { pivot: [0.1, 0.24, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.12, 0.02, 0.09, 0.24, 0.12, DRK); }) },
+      };
+    },
+
+    // Donphan (#232): gray armored elephant with wide black tire-tread stripe down trunk & back + white tusks!
+    p232: function () {
+      const GRY = 0x7c8490;
+      const BLK = 0x2c2c34;
+      const WHT = 0xf4f4f0;
+      return {
+        body: {
+          pivot: [0, 0.36, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.02, 0, 0.56, 0.42, 0.58, GRY);
+            // Iconic tire tread strip wrapping over top & down trunk!
+            addBox(b, 0, 0.24, 0, 0.22, 0.06, 0.62, BLK);
+            addBox(b, 0, 0.06, 0.34, 0.18, 0.36, 0.16, BLK);
+            // White elephant tusks
+            addBox(b, -0.18, -0.02, 0.36, 0.08, 0.08, 0.24, WHT);
+            addBox(b, 0.18, -0.02, 0.36, 0.08, 0.08, 0.24, WHT);
+            addEyes(b, 0.1, 0.295, 0.16, 0.065, BLK);
+          }),
+        },
+        earL: { parent: "body", pivot: [-0.3, 0.14, 0.12], geo: buildGeo(function (b) { addBox(b, -0.08, -0.06, -0.04, 0.09, 0.26, 0.24, GRY); }) },
+        earR: { parent: "body", pivot: [0.3, 0.14, 0.12], geo: buildGeo(function (b) { addBox(b, 0.08, -0.06, -0.04, 0.09, 0.26, 0.24, GRY); }) },
+        legFL: { pivot: [-0.18, 0.16, 0.18], geo: buildGeo(function (b) { addBox(b, 0, -0.08, 0, 0.18, 0.18, 0.18, GRY); }) },
+        legFR: { pivot: [0.18, 0.16, 0.18], geo: buildGeo(function (b) { addBox(b, 0, -0.08, 0, 0.18, 0.18, 0.18, GRY); }) },
+        legBL: { pivot: [-0.18, 0.16, -0.18], geo: buildGeo(function (b) { addBox(b, 0, -0.08, 0, 0.18, 0.18, 0.18, GRY); }) },
+        legBR: { pivot: [0.18, 0.16, -0.18], geo: buildGeo(function (b) { addBox(b, 0, -0.08, 0, 0.18, 0.18, 0.18, GRY); }) },
+      };
+    },
+
+    // Miltank (#241): pink-and-cream dairy cow with black-tipped ears, horns & cute snout!
+    p241: function () {
+      const PNK = 0xf4a4b8;
+      const CRM = 0xf4e4b4;
+      const BLK = 0x2c2c34;
+      return {
+        body: { pivot: [0, 0.44, 0], geo: buildGeo(function (b) { addBox(b, 0, 0, 0, 0.48, 0.48, 0.4, PNK); addBox(b, 0, -0.04, 0.205, 0.36, 0.34, 0.03, CRM); addBox(b, 0, -0.02, -0.205, 0.34, 0.34, 0.03, BLK); }) },
+        head: {
+          pivot: [0, 0.72, 0.04],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.12, 0, 0.34, 0.26, 0.3, PNK);
+            addBox(b, 0, 0.06, 0.16, 0.24, 0.12, 0.07, CRM);
+            addBox(b, -0.18, 0.22, 0, 0.1, 0.1, 0.08, BLK);
+            addBox(b, 0.18, 0.22, 0, 0.1, 0.1, 0.08, BLK);
+            addEyes(b, 0.14, 0.155, 0.09, 0.06, BLK);
+          }),
+        },
+        legL: { pivot: [-0.14, 0.2, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.02, 0.14, 0.2, 0.16, PNK); addBox(b, 0, -0.18, 0.04, 0.14, 0.06, 0.16, BLK); }) },
+        legR: { pivot: [0.14, 0.2, 0], geo: buildGeo(function (b) { addBox(b, 0, -0.1, 0.02, 0.14, 0.2, 0.16, PNK); addBox(b, 0, -0.18, 0.04, 0.14, 0.06, 0.16, BLK); }) },
+      };
+    },
+
+    // Raikou (#243): yellow-and-black thunder tiger with purple thundercloud cape, blue face mask, sabre fangs & lightning tail!
+    p243: function () {
+      const YEL = 0xf8d438;
+      const BLK = 0x24242c;
+      const PRP = 0x7858b4;
+      const BLU = 0x58b8e8;
+      const WHT = 0xf8f8f4;
+      return {
+        body: {
+          pivot: [0, 0.5, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.42, 0.36, 0.72, YEL);
+            addBox(b, 0, 0.04, 0.12, 0.44, 0.12, 0.08, BLK);
+            addBox(b, 0, 0.04, -0.12, 0.44, 0.12, 0.08, BLK);
+            // Iconic purple thundercloud back mane!
+            addBox(b, 0, 0.26, -0.02, 0.54, 0.2, 0.68, PRP);
+          }),
+        },
+        head: {
+          pivot: [0, 0.66, 0.38],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0.08, 0.36, 0.3, 0.36, WHT);
+            // Dark forehead crest & blue sabre mask
+            addBox(b, 0, 0.26, 0.12, 0.38, 0.12, 0.24, BLK);
+            addBox(b, -0.11, -0.08, 0.22, 0.07, 0.16, 0.07, WHT);
+            addBox(b, 0.11, -0.08, 0.22, 0.07, 0.16, 0.07, WHT);
+            addEyes(b, 0.14, 0.265, 0.1, 0.07, 0xd83838);
+          }),
+        },
+        tail: { pivot: [0, 0.54, -0.38], glow: true, geo: buildGeo(function (b) { addBox(b, 0, 0.12, -0.22, 0.07, 0.07, 0.44, BLU); addBox(b, 0, 0.22, -0.44, 0.16, 0.16, 0.16, BLU); }) },
+        legFL: { pivot: [-0.15, 0.26, 0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.14, 0.28, 0.14, YEL); }) },
+        legFR: { pivot: [0.15, 0.26, 0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.14, 0.28, 0.14, YEL); }) },
+        legBL: { pivot: [-0.15, 0.26, -0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.14, 0.28, 0.14, YEL); }) },
+        legBR: { pivot: [0.15, 0.26, -0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.14, 0.28, 0.14, YEL); }) },
+      };
+    },
+
+    // Entei (#244): massive brown/red volcano lion with billowing white smoke back-mane, golden crest & red face plates!
+    p244: function () {
+      const BRN = 0xb47448;
+      const RED = 0xd84434;
+      const WHT = 0xf4f4f0;
+      const GLD = 0xf4cc44;
+      const BLK = 0x2a2424;
+      return {
+        body: {
+          pivot: [0, 0.52, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.48, 0.4, 0.78, BRN);
+            // Billowing white smoke cloud back mane!
+            addBox(b, 0, 0.26, 0.04, 0.58, 0.26, 0.66, WHT);
+            addBox(b, 0, 0.12, 0.3, 0.54, 0.38, 0.28, BRN);
+          }),
+        },
+        head: {
+          pivot: [0, 0.68, 0.42],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0.08, 0.38, 0.32, 0.34, BRN);
+            // Iconic golden star forehead crest & red cheek plates!
+            addBox(b, 0, 0.3, 0.24, 0.32, 0.16, 0.07, GLD);
+            addBox(b, -0.22, 0.06, 0.16, 0.12, 0.16, 0.12, RED);
+            addBox(b, 0.22, 0.06, 0.16, 0.12, 0.16, 0.12, RED);
+            addEyes(b, 0.14, 0.255, 0.1, 0.065, BLK);
+          }),
+        },
+        legFL: { pivot: [-0.17, 0.26, 0.26], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.16, 0.28, 0.16, BRN); addBox(b, 0, -0.2, 0, 0.17, 0.08, 0.17, BLK); }) },
+        legFR: { pivot: [0.17, 0.26, 0.26], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.16, 0.28, 0.16, BRN); addBox(b, 0, -0.2, 0, 0.17, 0.08, 0.17, BLK); }) },
+        legBL: { pivot: [-0.17, 0.26, -0.26], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.16, 0.28, 0.16, BRN); addBox(b, 0, -0.2, 0, 0.17, 0.08, 0.17, BLK); }) },
+        legBR: { pivot: [0.17, 0.26, -0.26], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.16, 0.28, 0.16, BRN); addBox(b, 0, -0.2, 0, 0.17, 0.08, 0.17, BLK); }) },
+      };
+    },
+
+    // Suicune (#245): graceful cyan-blue aurora wolf with tall crystal head crest, flowing purple mane & white ribbon tails!
+    p245: function () {
+      const BLU = 0x58b8e8;
+      const PRP = 0x8c58c4;
+      const WHT = 0xf4f6f8;
+      const RED = 0xd83848;
+      return {
+        body: {
+          pivot: [0, 0.5, 0],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0, 0, 0.36, 0.32, 0.72, BLU);
+            addBox(b, 0, -0.1, 0.04, 0.32, 0.14, 0.62, WHT);
+            // Iconic flowing purple aurora mane!
+            addBox(b, 0, 0.22, -0.02, 0.34, 0.18, 0.72, PRP);
+          }),
+        },
+        head: {
+          pivot: [0, 0.72, 0.38],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.1, 0.08, 0.26, 0.24, 0.34, BLU);
+            // Iconic tall cyan crystal forehead crest!
+            addBox(b, 0, 0.32, 0.18, 0.28, 0.24, 0.09, 0x88e4ff);
+            addEyes(b, 0.12, 0.255, 0.09, 0.06, RED);
+          }),
+        },
+        tail: {
+          pivot: [0, 0.52, -0.38],
+          geo: buildGeo(function (b) {
+            addBox(b, -0.18, 0.08, -0.26, 0.09, 0.08, 0.54, WHT);
+            addBox(b, 0.18, 0.08, -0.26, 0.09, 0.08, 0.54, WHT);
+          }),
+        },
+        legFL: { pivot: [-0.12, 0.26, 0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.1, 0.28, 0.1, BLU); }) },
+        legFR: { pivot: [0.12, 0.26, 0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.1, 0.28, 0.1, BLU); }) },
+        legBL: { pivot: [-0.12, 0.26, -0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.1, 0.28, 0.1, BLU); }) },
+        legBR: { pivot: [0.12, 0.26, -0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.1, 0.28, 0.1, BLU); }) },
+      };
+    },
   };
 
   function buildBallMon(topHex, botHex, inverted) {
