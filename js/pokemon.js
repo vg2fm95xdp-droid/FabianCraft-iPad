@@ -8914,6 +8914,93 @@
         legBR: { pivot: [0.12, 0.26, -0.24], geo: buildGeo(function (b) { addBox(b, 0, -0.13, 0, 0.1, 0.28, 0.1, BLU); }) },
       };
     },
+
+    // Tentacruel (#73): giant turquoise-blue jellyfish dome, huge glowing crimson gems, fierce face & dangling tentacles!
+    p73: function () {
+      const BLU = 0x4c9cd8;
+      const DRK = 0x2c6498;
+      const TNT = 0x889cc0;
+      const RED = 0xe83044;
+      const YEL = 0xf8e048;
+      return {
+        body: {
+          pivot: [0, 0.68, 0],
+          geo: buildGeo(function (b) {
+            // Iconic wide jellyfish dome cap
+            addBox(b, 0, 0.26, 0, 0.58, 0.36, 0.52, BLU);
+            addBox(b, 0, 0.46, 0, 0.4, 0.12, 0.38, BLU);
+            // Dark-blue brim & fierce lower jaw/beak
+            addBox(b, 0, 0.08, 0, 0.54, 0.08, 0.48, DRK);
+            addBox(b, 0, -0.02, 0, 0.44, 0.16, 0.4, BLU);
+            addBox(b, 0, -0.1, 0.14, 0.16, 0.1, 0.18, DRK);
+            addEyes(b, 0.01, 0.205, 0.13, 0.065, YEL);
+            // 6 long dangling jellyfish tentacles!
+            addBox(b, -0.22, -0.34, 0.12, 0.07, 0.52, 0.07, TNT);
+            addBox(b, -0.08, -0.38, 0.14, 0.07, 0.6, 0.07, TNT);
+            addBox(b, 0.08, -0.38, 0.14, 0.07, 0.6, 0.07, TNT);
+            addBox(b, 0.22, -0.34, 0.12, 0.07, 0.52, 0.07, TNT);
+            addBox(b, -0.16, -0.36, -0.12, 0.07, 0.56, 0.07, TNT);
+            addBox(b, 0.16, -0.36, -0.12, 0.07, 0.56, 0.07, TNT);
+            // Red pincer accents on front outer tentacles
+            addBox(b, -0.22, -0.58, 0.12, 0.08, 0.1, 0.08, RED);
+            addBox(b, 0.22, -0.58, 0.12, 0.08, 0.1, 0.08, RED);
+          }),
+        },
+        gems: {
+          parent: "body",
+          pivot: [0, 0.28, 0],
+          glow: true,
+          geo: buildGeo(function (b) {
+            // Iconic giant crimson side crystal domes + front red gem!
+            addBox(b, -0.31, 0, 0.02, 0.12, 0.2, 0.24, RED);
+            addBox(b, 0.31, 0, 0.02, 0.12, 0.2, 0.24, RED);
+            addBox(b, 0, -0.02, 0.27, 0.12, 0.14, 0.06, RED);
+          }),
+        },
+        wingL: { pivot: [-0.28, 0.56, 0], geo: buildGeo(function (b) { addBox(b, -0.08, -0.24, -0.04, 0.08, 0.48, 0.08, TNT); }) },
+        wingR: { pivot: [0.28, 0.56, 0], geo: buildGeo(function (b) { addBox(b, 0.08, -0.24, -0.04, 0.08, 0.48, 0.08, TNT); }) },
+      };
+    },
+
+    // Slakoth (#287): iconic flat lounging tan sloth with brown stripes, sleepy eye mask, pink nose & clawed arms!
+    p287: function () {
+      const TAN = 0xc4a484;
+      const CRM = 0xe8d4b8;
+      const BRN = 0x7c5c3c;
+      const PNK = 0xf08898;
+      const BLK = 0x222228;
+      return {
+        body: {
+          pivot: [0, 0.14, 0],
+          geo: buildGeo(function (b) {
+            // Flat lounging sloth body hugging the ground
+            addBox(b, 0, 0, -0.02, 0.42, 0.2, 0.56, TAN);
+            addBox(b, 0, 0.105, -0.08, 0.32, 0.04, 0.12, BRN);
+            addBox(b, 0, 0.105, 0.1, 0.32, 0.04, 0.12, BRN);
+            addBox(b, 0, -0.06, 0.0, 0.34, 0.09, 0.48, CRM);
+          }),
+        },
+        head: {
+          pivot: [0, 0.18, 0.28],
+          geo: buildGeo(function (b) {
+            addBox(b, 0, 0.04, 0.08, 0.34, 0.22, 0.26, TAN);
+            addBox(b, 0, 0.02, 0.215, 0.28, 0.16, 0.02, CRM);
+            // Iconic dark brown sleepy eye patches & bright pink nose!
+            addBox(b, -0.09, 0.06, 0.225, 0.1, 0.08, 0.02, BRN);
+            addBox(b, 0.09, 0.06, 0.225, 0.1, 0.08, 0.02, BRN);
+            addBox(b, -0.08, 0.06, 0.238, 0.05, 0.025, 0.015, BLK);
+            addBox(b, 0.08, 0.06, 0.238, 0.05, 0.025, 0.015, BLK);
+            addBox(b, 0, 0.0, 0.232, 0.09, 0.06, 0.03, PNK);
+            // Cute spiky hair tuft on top
+            addBox(b, 0, 0.18, 0.04, 0.12, 0.09, 0.14, BRN);
+          }),
+        },
+        wingL: { pivot: [-0.24, 0.1, 0.18], geo: buildGeo(function (b) { addBox(b, -0.06, -0.02, 0.18, 0.12, 0.1, 0.36, TAN); addBox(b, -0.06, -0.03, 0.38, 0.13, 0.06, 0.08, CRM); }) },
+        wingR: { pivot: [0.24, 0.1, 0.18], geo: buildGeo(function (b) { addBox(b, 0.06, -0.02, 0.18, 0.12, 0.1, 0.36, TAN); addBox(b, 0.06, -0.03, 0.38, 0.13, 0.06, 0.08, CRM); }) },
+        legL: { pivot: [-0.22, 0.09, -0.22], geo: buildGeo(function (b) { addBox(b, -0.04, -0.01, -0.1, 0.12, 0.1, 0.24, TAN); }) },
+        legR: { pivot: [0.22, 0.09, -0.22], geo: buildGeo(function (b) { addBox(b, 0.04, -0.01, -0.1, 0.12, 0.1, 0.24, TAN); }) },
+      };
+    },
   };
 
   function buildBallMon(topHex, botHex, inverted) {

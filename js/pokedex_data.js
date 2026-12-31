@@ -115,21 +115,20 @@
   // a=fairy, t=fighting, c=psychic, r=rock, h=ghost, i=ice, o=dragon, s=steel, k=dark
   const TYPE_CODES = (
     // 1-100
-    "gggfffwwwb" + "bbbbbnnnny" + "yypppeeedd" + "ppppaaffaa" + "ppgggbbbbc" +
-    "ddnnwwttff" + "wwwccctttg" + "ggwwrrrffw" + "weeyyyiiip" + "pwwhhhrcww" +
+    "gggfffwwwb" + "bbbbbnnnnn" + "nnppeeddpp" + "ppppaaffnn" + "ppgggbbbbd" +
+    "dnnwwttffw" + "wwccctttgg" + "gwwrrrffww" + "eennnwwppw" + "whhhrccwwe" +
     // 101-200
-    "eeegddttnp" + "pddnngnwww" + "wcbiefbnww" + "wnnwefnrrr" + "rrniefoooc" +
-    "cgggfffwww" + "nnyybbbbpw" + "waaaaaccee" + "egwwrggggn" + "ggwwcckyhh" +
+    "eggddttnpp" + "ddngnwwwww" + "wcbiefbnww" + "wnnwefnrrr" + "rrniefoooc" +
+    "cgggfffwww" + "nnnnbbbbpw" + "weanaaccee" + "egwwrwgggn" + "ggbwwckkwh" +
     // 201-300
-    "ccnbncdddn" + "saawwbrbtk" + "knffidwwww" + "wyskkwddnn" + "tttteinnfe" +
-    "errrrofggg" + "gfffwwwkkk" + "nnbbbbbbww" + "wgggyyyycc" + "cbggnnnbbb" +
+    "ccnbbndsaa" + "wbbbknnffi" + "iwwwiwskkw" + "ddnnnttief" + "nnefwrrrcf" +
+    "cgggfffwww" + "kknnbbbbbw" + "wwgggnnwwc" + "ccbbggnnnb" + "bbnnnttnrn" +
     // 301-400
-    "nbbbnnnttn" + "rnaksrssst" + "teeeeebbgb" + "pwwwwwffft" + "ccndddggyy" +
-    "npprrwwwww" + "ddrrrrrwwn" + "nhhhhgckci" + "iiiiiwwwww" + "woosssrrrs" +
+    "nkssssttee" + "eebbgppwww" + "wfffccnddd" + "ggnonprrww" + "wwddrrrrww" +
+    "nnhhhhgckc" + "iiiiiwwwww" + "ooosssriso" + "owdoscgggf" + "ffwwwnnnnn" +
     // 401-500
-    "oowdoocggg" + "fffwwwyyyn" + "nbbbeeggrr" + "rrbbbbbeww" + "ggwwnhhnnh" +
-    "knncpppssr" + "cnyhkoootf" + "ddppptgwww" + "iiikesngge" + "fybgdsicrh" +
-    "ecccsofsnh" + "cwwkgnfggg" + "fff"
+    "bbeeeggrrr" + "rbbbbbewwg" + "gwwnhhnnhk" + "nncppssrcn" + "nhooonttdd" +
+    "ppppgwwwgg" + "kendgefabg" + "idincrhiec" + "ccswfnhcww" + "kgncgggfff"
   );
 
   const CODE_TO_TYPE = {
@@ -146,7 +145,7 @@
   const SERPENT_DEX = new Set([10,13,23,24,95,147,148,162,206,208,218,265,336,350,384,495,496,497]);
   const FLOAT_DEX = new Set([81,82,92,93,94,109,110,151,187,188,189,200,201,207,233,251,292,337,338,343,344,351,353,354,355,356,358,374,375,380,381,385,425,426,429,433,436,437,442,462,474,477,478,479,480,481,482,488,489,490,491]);
   const ROUND_DEX = new Set([35,36,39,40,43,44,45,60,100,101,102,113,114,132,173,174,175,183,184,191,204,205,213,222,242,266,268,273,285,298,316,317,325,361,362,363,364,365,366,406,420,440,465]);
-  const QUAD_DEX = new Set([1,2,3,19,20,29,30,32,33,37,38,53,58,59,77,78,79,111,128,133,134,135,136,152,153,154,161,167,168,179,196,197,203,209,220,221,228,229,231,232,234,241,243,244,245,261,262,263,264,270,283,287,290,300,301,304,305,309,310,322,323,328,357,359,387,388,389,399,400,403,404,405,410,411,417,418,419,422,423,431,432,434,435,449,450,470,471,473,485,492,493,498]);
+  const QUAD_DEX = new Set([1,2,3,19,20,29,30,32,33,37,38,53,58,59,77,78,79,111,128,133,134,135,136,152,153,154,161,167,168,179,196,197,203,209,220,221,228,229,231,232,234,241,243,244,245,261,262,263,264,270,283,290,300,301,304,305,309,310,322,323,328,357,359,387,388,389,399,400,403,404,405,410,411,417,418,419,422,423,431,432,434,435,449,450,470,471,473,485,492,493,498]);
   const DRAGON_DEX = new Set([6,130,149,160,248,329,330,371,372,373,383,384,443,444,445,472,483,484,487]);
   const SHELL_DEX = new Set([7,8,9,90,91,131,138,139,140,141,213,219,247,324,366,372,387,388,389]);
 
@@ -688,9 +687,10 @@
     if (typeKey === "flying") return "bird";
     if (typeKey === "ghost") return "floater";
     if (typeKey === "rock" || typeKey === "steel") return "golem";
+    if (typeKey === "water") return "fish";
     if (typeKey === "dragon") return "dragon";
     if (typeKey === "fairy") return "round";
-    return dex % 3 === 0 ? "quadruped" : "biped";
+    return "biped";
   }
 
   function hexStr(h) {
